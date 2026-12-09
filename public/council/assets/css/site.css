@@ -4,18 +4,11 @@
  * toolchain would cost more than it saves and would put a `node_modules` between
  * the author and a one-line copy edit.
  *
- * The site is set like a book. The ground is a cream page with the grain of
- * real paper; prose and headings are in the same serif as the corpus; the
- * interface — nav, buttons, labels, tables, forms — is in a sans so it never
- * looks like part of the text. The app's own icon supplies the only colour: its
- * indigo is reserved for buttons, and the gold of its cross is everything else
- * that carries colour: links, the current page, hover states and the gilt rule
- * beside quotations.
+ * The site follows the app's visual language: flat ivory or charcoal grounds,
+ * serif text, a restrained sans interface and one slate-blue accent. Hairline
+ * rules and spacing provide structure instead of cards and decoration.
  *
- * Every colour is a custom property declared twice, once per theme. Nothing
- * below the `:root` blocks names a literal colour, which is what makes the dark
- * and light modes genuinely equal rather than one being the real design and the
- * other an afterthought.
+ * Colours are custom properties declared for both themes.
  *
  * Spacing sits on a 4px grid: 0.25rem steps.
  */
@@ -33,138 +26,113 @@
 
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
-    Georgia, serif;
+  --serif: "New York", ui-serif, "Iowan Old Style", "Palatino Linotype",
+    Palatino, "Book Antiqua", Georgia, serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --fast: 160ms;
 
-  /* The paper. Three tiles of SVG noise, drawn by the browser rather than
-   * downloaded: a fine grain, a slow mottling like the uneven density of a
-   * real sheet, and sparse flecks. Each is a different size so the repeat
-   * never lines up. Each theme picks its own set as --paper.
-   *
-   * Every filter is pinned to its tile (x/y 0, width/height 1). The default
-   * filter region overhangs the element by 10% on each side, so stitchTiles
-   * made the noise repeat at 120% of the tile, not at the tile, and the slow
-   * mottling showed a hard seam every 760px — a faint grid of squares. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .28 0 0 0 0 .16 .22 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='760'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .38 0 0 0 0 .2 .13 0 0 0 -.045'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  --flecks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='430' height='430'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 4.2 0 0 0 -3.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  /* The same sheet at night: pale noise at a fraction of the strength, so the
-   * ink ground has a tooth without turning into leather. */
-  --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .79 0 0 0 0 .68 .07 0 0 0 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  --mottle-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='760'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .78 0 0 0 0 .64 .06 0 0 0 -.022'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+
 }
 
-/* Light is the default so a page rendered with JavaScript disabled is still
- * legible rather than dark text on a dark ground. */
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --bg: #f7f2e7;
-  --paper: var(--flecks), var(--grain), var(--mottle);
-  --paper-blend: multiply;
-  --surface: rgb(255 253 247 / 0.66);
-  --surface-solid: #fbf8f0;
-  --surface-2: rgb(70 52 24 / 0.06);
-  --border: rgb(70 52 24 / 0.13);
-  --border-strong: rgb(70 52 24 / 0.22);
+  --bg: #f0f0ee;
+  --surface: rgb(255 255 255 / 0.48);
+  --surface-solid: #f7f7f5;
+  --surface-2: rgb(26 29 36 / 0.05);
+  --border: rgb(26 29 36 / 0.12);
+  --border-strong: rgb(26 29 36 / 0.2);
 
-  --text: #27211a;
-  --text-dim: #574e42;
-  --text-faint: #6c6355;
+  --text: #1a1d24;
+  --text-dim: #686d74;
+  --text-faint: #686d74;
 
-  --accent: #54409f;
-  --accent-hover: #3f2f80;
-  --accent-soft: rgb(84 64 159 / 0.09);
+  --accent: #4f6f88;
+  --accent-hover: #3c5a70;
+  --accent-soft: rgb(79 111 136 / 0.12);
   --on-accent: #ffffff;
 
-  --gilt: #b38a33;
-  --gold-ink: #80600f;
-  --gold-ink-hover: #5f470b;
-  --gold-soft: rgb(179 138 51 / 0.14);
+  --gilt: var(--accent);
+  --gold-ink: var(--accent);
+  --gold-ink-hover: var(--accent-hover);
+  --gold-soft: var(--accent-soft);
 
   --warn: #9a520a;
   --positive: #15803d;
   --negative: #b91c1c;
 
-  --shadow: 0 1px 2px rgb(70 52 24 / 0.06);
-  --shadow-float: 0 8px 24px rgb(70 52 24 / 0.1);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-float: 0 24px 60px -32px rgb(0 0 0 / 0.28);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #1a1814;
-  --paper: var(--grain-dark), var(--mottle-dark);
-  --paper-blend: normal;
-  --surface: rgb(255 246 228 / 0.035);
-  --surface-solid: #211e19;
-  --surface-2: rgb(255 246 228 / 0.06);
-  --border: rgb(239 228 206 / 0.1);
-  --border-strong: rgb(239 228 206 / 0.18);
+  --bg: #191e24;
+  --surface: rgb(255 255 255 / 0.035);
+  --surface-solid: #20262d;
+  --surface-2: rgb(227 232 238 / 0.06);
+  --border: rgb(227 232 238 / 0.12);
+  --border-strong: rgb(227 232 238 / 0.2);
 
-  --text: #ede5d6;
-  --text-dim: #b0a796;
-  --text-faint: #958c7c;
+  --text: #ecefeb;
+  --text-dim: #a4abb2;
+  --text-faint: #8e99a4;
 
-  --accent: #b4a6ec;
-  --accent-hover: #c8bcf5;
-  --accent-soft: rgb(180 166 236 / 0.1);
-  --on-accent: #17142a;
+  --accent: #a7c2db;
+  --accent-hover: #c0d4e6;
+  --accent-soft: rgb(167 194 219 / 0.12);
+  --on-accent: #17212a;
 
-  --gilt: #c9a95e;
-  --gold-ink: #dfc27c;
-  --gold-ink-hover: #ecd59e;
-  --gold-soft: rgb(201 169 94 / 0.14);
+  --gilt: var(--accent);
+  --gold-ink: var(--accent);
+  --gold-ink-hover: var(--accent-hover);
+  --gold-soft: var(--accent-soft);
 
   --warn: #e8a957;
   --positive: #4cc38a;
   --negative: #f2898c;
 
   --shadow: none;
-  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.4);
+  --shadow-float: 0 24px 60px -24px rgb(0 0 0 / 0.6);
 }
 
-/* The toggle stamps `data-theme` on <html>, so it must win over this. The
- * attribute selectors above are more specific than this media query, which is
- * what makes an explicit choice stick in both directions. */
+/* A saved choice wins over the system setting. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
 
-    --bg: #1a1814;
-    --paper: var(--grain-dark), var(--mottle-dark);
-    --paper-blend: normal;
-    --surface: rgb(255 246 228 / 0.035);
-    --surface-solid: #211e19;
-    --surface-2: rgb(255 246 228 / 0.06);
-    --border: rgb(239 228 206 / 0.1);
-    --border-strong: rgb(239 228 206 / 0.18);
+    --bg: #191e24;
+    --surface: rgb(255 255 255 / 0.035);
+    --surface-solid: #20262d;
+    --surface-2: rgb(227 232 238 / 0.06);
+    --border: rgb(227 232 238 / 0.12);
+    --border-strong: rgb(227 232 238 / 0.2);
 
-    --text: #ede5d6;
-    --text-dim: #b0a796;
-    --text-faint: #958c7c;
+    --text: #ecefeb;
+    --text-dim: #a4abb2;
+    --text-faint: #8e99a4;
 
-    --accent: #b4a6ec;
-    --accent-hover: #c8bcf5;
-    --accent-soft: rgb(180 166 236 / 0.1);
-    --on-accent: #17142a;
+    --accent: #a7c2db;
+    --accent-hover: #c0d4e6;
+    --accent-soft: rgb(167 194 219 / 0.12);
+    --on-accent: #17212a;
 
-    --gilt: #c9a95e;
-    --gold-ink: #dfc27c;
-    --gold-ink-hover: #ecd59e;
-    --gold-soft: rgb(201 169 94 / 0.14);
+    --gilt: var(--accent);
+    --gold-ink: var(--accent);
+    --gold-ink-hover: var(--accent-hover);
+    --gold-soft: var(--accent-soft);
 
     --warn: #e8a957;
     --positive: #4cc38a;
     --negative: #f2898c;
 
     --shadow: none;
-    --shadow-float: 0 8px 24px rgb(0 0 0 / 0.4);
+    --shadow-float: 0 24px 60px -24px rgb(0 0 0 / 0.6);
   }
 }
 
@@ -194,14 +162,11 @@ html {
   }
 }
 
-/* Anything that paints its own ground — the page, the sticky bars, the open
- * menu — paints the same paper, so nothing reads as a flat panel laid on it. */
+/* The page, sticky bars and open menu share the app's flat ground. */
 body,
 .paper,
 .nav {
   background-color: var(--bg);
-  background-image: var(--paper);
-  background-blend-mode: var(--paper-blend);
 }
 
 body {
@@ -275,7 +240,7 @@ h2,
 h3,
 h4 {
   font-family: var(--serif);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.15;
   margin: 0 0 0.5em;
   font-variant-numeric: lining-nums;
@@ -283,7 +248,7 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-size: clamp(2.75rem, 6vw, 4rem);
   line-height: 1.04;
   letter-spacing: -0.02em;
 }
@@ -452,7 +417,7 @@ pre code {
   width: 36px;
   height: 36px;
   flex: none;
-  border-radius: var(--radius);
+  border-radius: 50%;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-dim);
@@ -506,8 +471,6 @@ pre code {
     align-items: stretch;
     gap: 0.125rem;
     background-color: var(--bg);
-    background-image: var(--paper);
-    background-blend-mode: var(--paper-blend);
     border-bottom: 1px solid var(--border);
     padding: 0.5rem var(--gutter) 0.75rem;
     box-shadow: var(--shadow-float);
@@ -581,7 +544,7 @@ pre code {
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.625rem 1.25rem;
-  border-radius: var(--radius);
+  border-radius: 999px;
   border: 1px solid transparent;
   font-weight: 500;
   font-size: 0.9375rem;

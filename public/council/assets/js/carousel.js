@@ -1,7 +1,7 @@
 /* The home-page screenshot carousel.
  *
  * Slides are declared here rather than in the HTML so that an image, its alt
- * text and its caption stay in one place. Adding a screenshot is one entry.
+ * text and its label stay in one place. Adding a screenshot is one entry.
  *
  * Scrolling is native — `scroll-snap-type: x mandatory` on the track — so the
  * thing works with a trackpad, a touchscreen and a scrollbar before any of this
@@ -12,60 +12,35 @@
 
   var SLIDES = [
     {
-      src: "assets/img/screens/chat-answer.webp",
-      alt: "An answer to 'Compare views on baptism', headed 'Comparison of Views on Baptism Across the Sources', quoting Augustine against the Donatists with numbered citations",
-      title: "One question, every tradition",
-      caption:
-        "Ask once and the answer draws on all of them: here Augustine, Aquinas and the Westminster Confession on the same question.",
-    },
-    {
-      src: "assets/img/screens/chat-sources.webp",
-      alt: "The sources list beneath an answer: six numbered citations, each labelled with its tradition and author",
-      title: "Every claim is footnoted",
-      caption:
-        "Each citation names the work, its tradition and its author, and opens the passage itself. The disclaimer under it is the app's own.",
-    },
-    {
-      src: "assets/img/screens/read-shelf.webp",
-      alt: "The Read shelf: a pinned work at the top, then works grouped under Scripture, Anglican, Baptist and Catholic headings",
-      title: "A shelf, not a file browser",
-      caption:
-        "Everything installed, grouped by tradition. Swipe a work right to pin it to the top, left to star it.",
-    },
-    {
-      src: "assets/img/screens/search.webp",
-      alt: "Search results for 'justification' spanning Aquinas's Summa and Watson's Body of Divinity, each labelled with its tradition",
-      title: "Full-text and semantic search",
-      caption:
-        "Exact phrases and proper names come from FTS5; meaning comes from on-device embeddings. The two rankings are fused.",
-    },
-    {
-      src: "assets/img/screens/reader.webp",
-      alt: "Thomas Watson's Body of Divinity open at the article on justification, with a provenance card naming the tradition, rights and source URL",
-      title: "Provenance on every page",
-      caption:
-        "The reader shows which tradition a work belongs to, what its rights are and exactly where the text came from.",
-    },
-    {
-      src: "assets/img/screens/reader-annotate.webp",
-      alt: "A selected paragraph in the reader with a floating toolbar offering copy, share, highlight colours, a note and an AI question",
-      title: "Mark it up as you read",
-      caption:
-        "Tap a passage for highlight colours, a note, a bookmark, or a question about that passage without losing your place.",
+      src: "assets/img/screens/home.webp",
+      lightSrc: "assets/img/screens/home-light.webp",
+      alt: "The Council home screen with a daily verse, current reading and recently opened works",
+      title: "Home",
     },
     {
       src: "assets/img/screens/library.webp",
-      alt: "The Library screen listing Creeds & Confessions at 8.5 MB (the app labels sizes in mebibytes) and several Bible translations, each with a description and a download button",
-      title: "Take only what you need",
-      caption:
-        "Forty-three collections, from 0.7 MB to 107 MB. Nothing downloads twice, however many collections a work belongs to.",
+      alt: "The Library screen with a search field, a pinned-works area and the King James Version listed under Scripture",
+      title: "Library",
     },
     {
-      src: "assets/img/screens/ai-backend.webp",
-      alt: "The AI Backend screen offering search-only, Ollama with a host and model field, and your own API key",
-      title: "You choose the engine",
-      caption:
-        "Search-only by default. Point it at Ollama on your own machine, or at a provider you hold the key for.",
+      src: "assets/img/screens/reader.webp",
+      alt: "Psalms 23 open in the Council reader, with contents, text-size and bookmark controls above the King James text",
+      title: "Reader",
+    },
+    {
+      src: "assets/img/screens/ask.webp",
+      alt: "The Ask screen with suggested questions about the Trinity, baptism, Augustine on grace and the Nicene Creed",
+      title: "Ask",
+    },
+    {
+      src: "assets/img/screens/theme.webp",
+      alt: "Theme settings with dark appearance and the slate-blue accent selected, above a list of reading themes",
+      title: "Themes",
+    },
+    {
+      src: "assets/img/screens/notes.webp",
+      alt: "The Notes screen with Notes and Highlights tabs, a search field and instructions for adding a note while reading",
+      title: "Notes",
     },
   ];
 
@@ -73,27 +48,24 @@
   if (!root) return;
 
   var track = root.querySelector("[data-carousel-track]");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var dots = root.querySelector("[data-carousel-dots]");
   var prev = root.querySelector("[data-carousel-prev]");
   var next = root.querySelector("[data-carousel-next]");
 
   SLIDES.forEach(function (slide, i) {
     var fig = document.createElement("figure");
+    var alt = slide.alt.replace(/"/g, "&quot;");
+    var dimensions = '" width="600" height="1305" loading="eager">';
     fig.className = "slide";
     fig.innerHTML =
       '<div class="phone"><div class="phone__screen">' +
-      '<img src="' +
-      slide.src +
-      '" alt="' +
-      slide.alt.replace(/"/g, "&quot;") +
-      '" width="600" height="1346" loading="' +
-      (i === 0 ? "eager" : "lazy") +
-      '"></div></div>' +
-      '<figcaption class="slide__caption"><h3>' +
-      slide.title +
-      "</h3><p>" +
-      slide.caption +
-      "</p></figcaption>";
+      (slide.lightSrc
+        ? '<img class="theme-image theme-image--light" src="' + slide.lightSrc + '" alt="' + alt + dimensions +
+          '<img class="theme-image theme-image--dark" src="' + slide.src + '" alt="' + alt + dimensions
+        : '<img src="' + slide.src + '" alt="' + alt + dimensions) +
+      '</div></div>' +
+      '<figcaption class="slide__caption"><h3>' + slide.title + "</h3></figcaption>";
     track.appendChild(fig);
 
     var dot = document.createElement("button");
@@ -122,7 +94,7 @@
     // carousel every time they press an arrow.
     track.scrollTo({
       left: el.offsetLeft - (track.clientWidth - el.clientWidth) / 2,
-      behavior: "smooth",
+      behavior: reducedMotion.matches ? "auto" : "smooth",
     });
   }
 
