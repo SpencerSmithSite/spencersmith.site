@@ -1,360 +1,180 @@
-/* Home page only — hero, feature list, screenshot carousel. */
+/* Home page: a short explanation, real screenshots and a download action. */
 
-/* ------------------------------------------------------------------ hero -- */
-
-/* The hero sits on the page itself. The phone is the one thing on the first
- * screen with colour in it, so nothing behind the copy competes with it. */
 .hero {
-  padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(4rem, 8vw, 6rem);
+  padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(4rem, 7vw, 5.5rem);
 }
-
 .hero__inner {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(2.5rem, 6vw, 5rem);
+  gap: clamp(3rem, 7vw, 6rem);
   align-items: center;
 }
-
-/* Stacked, with the copy still first. Leading with the screenshot was tried and
- * is wrong on a phone: a 620px-tall device mock pushes the headline entirely
- * below the fold, so the first thing a visitor sees is a picture of a phone on
- * their phone, with nothing telling them what it is. */
-@media (max-width: 900px) {
-  .hero__inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 560px) {
-  .hero .phone {
-    width: min(256px, 68vw);
-  }
-}
-
 .hero h1 {
-  max-width: 11em;
+  max-width: 10.5em;
   margin-bottom: 1.5rem;
 }
-
 .hero__lede {
+  max-width: 30rem;
+  margin-bottom: 2rem;
+  color: var(--text-dim);
   font-size: clamp(1.125rem, 1.9vw, 1.3125rem);
   line-height: 1.55;
-  max-width: 32rem;
-  color: var(--text-dim);
-  margin-bottom: 2.25rem;
 }
-.hero__lede strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.hero__actions {
+.hero__actions,
+.close__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
-  margin-bottom: 3rem;
 }
-
-.hero__stats {
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: start;
-  gap: 0 clamp(2rem, 5vw, 3.5rem);
+.hero__actions {
+  margin-bottom: 1.5rem;
+}
+.hero__meta {
   margin: 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-  max-width: 32rem;
-}
-.hero__stats dt {
-  font-size: 0.8125rem;
   color: var(--text-faint);
-}
-.hero__stats dd {
-  margin: 0.25rem 0 0;
-  font-family: var(--serif);
-  font-size: clamp(1.625rem, 3vw, 2rem);
-  font-weight: 500;
-  line-height: 1.1;
-  color: var(--text);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-@media (max-width: 560px) {
-  .hero__stats {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem 1rem;
-  }
-}
-
-/* ----------------------------------------------------------- phone frame -- */
-
+/* The screenshots already include the device's status bar and Dynamic Island. */
 .phone {
-  --bezel: 11px;
-  width: min(304px, 74vw);
+  width: min(320px, 76vw);
   margin-inline: auto;
-  padding: var(--bezel);
-  border-radius: 46px;
-  background: linear-gradient(155deg, #3b3833, #171512 55%, #2b2823);
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.08),
-    0 32px 56px -24px rgb(50 36 14 / 0.45),
-    0 12px 20px -12px rgb(50 36 14 / 0.3);
-}
-
-.phone__screen {
-  position: relative;
-  border-radius: 35px;
   overflow: hidden;
-  background: #000;
-  aspect-ratio: 600 / 1305;
+  border: 1px solid var(--border);
+  border-radius: 48px;
+  background: var(--bg);
+  box-shadow: var(--shadow-float);
 }
-
+.phone__screen {
+  aspect-ratio: 600 / 1305;
+  overflow: hidden;
+  background: var(--bg);
+}
 .phone__screen img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+}
+.phone__screen .theme-image--dark {
+  display: none;
+}
+:root[data-theme="dark"] .phone__screen .theme-image--light {
+  display: none;
+}
+:root[data-theme="dark"] .phone__screen .theme-image--dark {
   display: block;
 }
-
-/* The pill cut-out. Drawn rather than baked into the screenshot so it stays
- * crisp at any size and matches whatever the image behind it is. */
-.phone__screen::after {
-  content: "";
-  position: absolute;
-  top: 9px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 31%;
-  height: 22px;
-  border-radius: 11px;
-  background: #000;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .phone__screen .theme-image--light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .phone__screen .theme-image--dark {
+    display: block;
+  }
 }
 
-/* ------------------------------------------------------------ features -- */
-
-/* Six short entries, set like a book's contents: a hairline over each, a
- * heading and a paragraph, no boxes and no icons. */
-.features {
+/* Three capabilities, separated by rules rather than boxed into feature cards. */
+.capabilities {
+  padding-top: 0;
+}
+.capability {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3rem clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+  gap: 1rem clamp(2rem, 6vw, 5rem);
+  align-items: baseline;
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
 }
-@media (max-width: 900px) {
-  .features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.capability:last-child {
+  border-bottom: 1px solid var(--border);
 }
-@media (max-width: 600px) {
-  .features {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
+.capability h3 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-weight: 400;
 }
-
-.feature {
-  position: relative;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-strong);
-}
-/* On hover a gilt rule draws across the top of the entry, over the hairline. */
-.feature::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--gilt);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 360ms var(--ease);
-}
-.feature:hover::before {
-  transform: scaleX(1);
-}
-
-.feature h3 {
-  margin-bottom: 0.5rem;
-}
-.feature p {
+.capability p {
+  max-width: 36rem;
+  margin: 0;
   color: var(--text-dim);
-  font-size: 1rem;
-  line-height: 1.6;
-  margin-bottom: 0;
-}
-
-/* --------------------------------------------------------------- splits -- */
-
-/* Text on the left, its table or list on the right. */
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 2.5rem clamp(2rem, 6vw, 5rem);
-  align-items: start;
-}
-@media (max-width: 860px) {
-  .split {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.split__text h2 {
-  margin-bottom: 1.25rem;
-}
-.split__text p {
   font-size: 1.0625rem;
 }
 
-.collections td:first-child {
-  white-space: normal;
-  color: var(--text);
-}
-.collections td {
-  color: var(--text-dim);
-}
-.collections__note {
-  margin: 1.5rem 0 0;
-  font-size: 1rem;
-}
-
-.backends {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--border-strong);
-}
-
-.backend {
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--border);
-}
-.backend:first-child {
-  padding-top: 1.25rem;
-}
-.backend h3 {
-  transition: color var(--fast) var(--ease);
-}
-.backend:hover h3 {
-  color: var(--gold-ink);
-}
-.backend h3 {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.5rem;
-}
-.backend .badge {
-  vertical-align: 0;
-}
-.backend p {
-  color: var(--text-dim);
-  font-size: 1rem;
-  margin-bottom: 0;
-}
-
-/* ---------------------------------------------------------------- close -- */
-
-.close {
-  padding: clamp(1rem, 3vw, 2rem) 0 0;
-}
-.close__inner {
-  text-align: center;
-  padding: clamp(3.5rem, 8vw, 5.5rem) 0 0;
-  border-top: 1px solid var(--border);
-}
-/* The one ornament on the site: the cross from the mark, set above the last
- * heading like a printer's flourish at the end of a chapter. */
-.close__ornament {
-  display: block;
-  width: 14px;
-  height: 20px;
-  margin: 0 auto 1.25rem;
-  fill: var(--gilt);
-}
-.close h2 {
-  margin-bottom: 0.75rem;
-}
-.close p {
-  color: var(--text-dim);
-  font-size: 1.125rem;
-  margin-bottom: 2rem;
-}
-
-/* -------------------------------------------------------------- carousel -- */
-
+/* Native scrolling handles touch, trackpad and scrollbar interaction. */
 .carousel {
   position: relative;
 }
-
 .carousel__track {
   display: flex;
   gap: clamp(1rem, 3vw, 2rem);
   overflow-x: auto;
+  padding: 0.5rem max(var(--gutter), calc(50% - 160px)) 1.5rem;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  /* Leading and trailing space so the first and last slides can still centre
-   * themselves under `scroll-snap-align: center`. */
-  padding: 0.5rem max(var(--gutter), calc(50% - 150px)) 1.5rem;
   scrollbar-width: none;
 }
 .carousel__track::-webkit-scrollbar {
   display: none;
 }
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track {
+    scroll-behavior: auto;
+  }
+}
 .carousel__track:focus-visible {
   outline-offset: -4px;
 }
-
 .slide {
   flex: 0 0 auto;
-  width: min(300px, 74vw);
+  width: min(320px, 76vw);
+  margin: 0;
   scroll-snap-align: center;
   text-align: center;
   transition: opacity 360ms var(--ease), transform 360ms var(--ease);
 }
-
-/* Off-centre slides recede. Applied by the script, which knows which slide is
- * actually snapped. */
 .slide:not(.is-active) {
   opacity: 0.4;
-  transform: scale(0.94);
+  transform: scale(0.96);
 }
-
 .slide .phone {
   width: 100%;
 }
-
 .slide__caption {
-  margin: 1.5rem auto 0;
-  max-width: 26rem;
+  margin-top: 1.25rem;
 }
 .slide__caption h3 {
-  font-size: 1.125rem;
-  margin-bottom: 0.25rem;
-}
-.slide__caption p {
-  font-size: 0.9375rem;
-  color: var(--text-dim);
   margin: 0;
+  color: var(--text-faint);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-
 .carousel__arrow {
   position: absolute;
-  top: clamp(140px, 26vw, 248px);
+  top: 50%;
   z-index: 3;
-  width: 44px;
-  height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1px solid var(--border-strong);
+  border-radius: 50%;
   background: var(--surface-solid);
   color: var(--text);
-  cursor: pointer;
   box-shadow: var(--shadow-float);
-  transition: background var(--fast) var(--ease), opacity var(--fast) var(--ease);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color var(--fast) var(--ease), opacity var(--fast) var(--ease);
 }
 .carousel__arrow:hover {
   color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .carousel__arrow[disabled] {
   opacity: 0.3;
@@ -370,21 +190,19 @@
 .carousel__arrow--next {
   right: max(0.75rem, calc(50% - min(50% - 1rem, 480px)));
 }
-
 .carousel__dots {
   display: flex;
   justify-content: center;
 }
-/* The button is the 24px tap target; the dot is drawn inside it. */
 .carousel__dots button {
+  display: grid;
+  place-items: center;
   width: 24px;
   height: 24px;
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
-  display: grid;
-  place-items: center;
 }
 .carousel__dots button::before {
   content: "";
@@ -398,6 +216,52 @@
   background: var(--text-faint);
 }
 .carousel__dots button[aria-selected="true"]::before {
-  background: var(--gilt);
+  background: var(--accent);
   transform: scale(1.34);
+}
+
+.close__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+}
+.close__inner h2 {
+  margin: 0;
+}
+.close__docs {
+  margin-right: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+}
+.footer {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero__copy {
+    max-width: 38rem;
+  }
+}
+@media (max-width: 600px) {
+  .hero .phone {
+    width: min(272px, 72vw);
+  }
+  .carousel__dots button {
+    width: 44px;
+    height: 44px;
+  }
+  .capability {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .close__inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

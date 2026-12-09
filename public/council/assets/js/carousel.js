@@ -1,7 +1,7 @@
 /* The home-page screenshot carousel.
  *
  * Slides are declared here rather than in the HTML so that an image, its alt
- * text and its caption stay in one place. Adding a screenshot is one entry.
+ * text and its label stay in one place. Adding a screenshot is one entry.
  *
  * Scrolling is native — `scroll-snap-type: x mandatory` on the track — so the
  * thing works with a trackpad, a touchscreen and a scrollbar before any of this
@@ -13,45 +13,34 @@
   var SLIDES = [
     {
       src: "assets/img/screens/home.webp",
-      alt: "The Council home screen with a daily verse from Romans 15:13, current reading in Romans 8 and a recently opened work by Thomas Aquinas",
-      title: "Start where you left off",
-      caption:
-        "A daily verse, your current reading and recent works on one quiet home screen.",
+      lightSrc: "assets/img/screens/home-light.webp",
+      alt: "The Council home screen with a daily verse, current reading and recently opened works",
+      title: "Home",
     },
     {
       src: "assets/img/screens/library.webp",
       alt: "The Library screen with a search field, a pinned-works area and the King James Version listed under Scripture",
-      title: "A shelf, not a file browser",
-      caption:
-        "The King James Bible is built in. Add collections when you want them, then pin the works you return to.",
+      title: "Library",
     },
     {
       src: "assets/img/screens/reader.webp",
       alt: "Psalms 23 open in the Council reader, with contents, text-size and bookmark controls above the King James text",
-      title: "Read without clutter",
-      caption:
-        "A distraction-free reader with text controls, bookmarks and the table of contents close at hand.",
+      title: "Reader",
     },
     {
       src: "assets/img/screens/ask.webp",
       alt: "The Ask screen with suggested questions about the Trinity, baptism, Augustine on grace and the Nicene Creed",
-      title: "Ask across your library",
-      caption:
-        "Draw on the works you have installed, with suggested questions to get you started.",
+      title: "Ask",
     },
     {
       src: "assets/img/screens/theme.webp",
       alt: "Theme settings with dark appearance and the slate-blue accent selected, above a list of reading themes",
-      title: "Make it your own",
-      caption:
-        "Light, dark or system appearance, with accent colours and reading themes to suit you.",
+      title: "Themes",
     },
     {
       src: "assets/img/screens/notes.webp",
       alt: "The Notes screen with Notes and Highlights tabs, a search field and instructions for adding a note while reading",
-      title: "Keep your place—and your thoughts",
-      caption:
-        "Write notes against any verse or paragraph, then find them alongside your highlights.",
+      title: "Notes",
     },
   ];
 
@@ -59,27 +48,24 @@
   if (!root) return;
 
   var track = root.querySelector("[data-carousel-track]");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var dots = root.querySelector("[data-carousel-dots]");
   var prev = root.querySelector("[data-carousel-prev]");
   var next = root.querySelector("[data-carousel-next]");
 
   SLIDES.forEach(function (slide, i) {
     var fig = document.createElement("figure");
+    var alt = slide.alt.replace(/"/g, "&quot;");
+    var dimensions = '" width="600" height="1305" loading="eager">';
     fig.className = "slide";
     fig.innerHTML =
       '<div class="phone"><div class="phone__screen">' +
-      '<img src="' +
-      slide.src +
-      '" alt="' +
-      slide.alt.replace(/"/g, "&quot;") +
-      '" width="600" height="1305" loading="' +
-      (i === 0 ? "eager" : "lazy") +
-      '"></div></div>' +
-      '<figcaption class="slide__caption"><h3>' +
-      slide.title +
-      "</h3><p>" +
-      slide.caption +
-      "</p></figcaption>";
+      (slide.lightSrc
+        ? '<img class="theme-image theme-image--light" src="' + slide.lightSrc + '" alt="' + alt + dimensions +
+          '<img class="theme-image theme-image--dark" src="' + slide.src + '" alt="' + alt + dimensions
+        : '<img src="' + slide.src + '" alt="' + alt + dimensions) +
+      '</div></div>' +
+      '<figcaption class="slide__caption"><h3>' + slide.title + "</h3></figcaption>";
     track.appendChild(fig);
 
     var dot = document.createElement("button");
@@ -108,7 +94,7 @@
     // carousel every time they press an arrow.
     track.scrollTo({
       left: el.offsetLeft - (track.clientWidth - el.clientWidth) / 2,
-      behavior: "smooth",
+      behavior: reducedMotion.matches ? "auto" : "smooth",
     });
   }
 

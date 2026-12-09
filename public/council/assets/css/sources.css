@@ -177,9 +177,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The catalogue is 687 entries long and the request form sits after all of
-   them. Because the controls bar is sticky, this link is the only thing on the
-   page that offers the form without scrolling to the end to discover it. */
+/* The catalogue is long and the request form sits after all of it. The sticky
+   controls keep this link reachable without scrolling to the end. */
 .request-link {
   display: inline-flex;
   align-items: center;

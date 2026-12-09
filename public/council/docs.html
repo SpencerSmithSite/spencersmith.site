@@ -45,9 +45,7 @@
   <div class="wrap">
     <h1>How Council works</h1>
     <p class="lede">
-      What each screen does, and the two things people most often get stuck on:
-      pointing it at Ollama, and getting an API key if you would rather
-      use a hosted model.
+      Set up your library, reading tools, search and AI backend.
     </p>
   </div>
 </div>
@@ -98,8 +96,8 @@
       <h2>The library</h2>
       <p>
         Everything beyond the KJV is downloaded on request, from
-        <strong>Settings → Manage content</strong> (or “Add more to your
-        library” on the Read shelf).
+        <strong>Settings → Manage content</strong> (or “Add More to Your
+        Library” on the Library tab).
       </p>
       <p>
         Collections are grouped as <em>Start here</em>, then Scripture, then by
@@ -133,9 +131,8 @@
     <section id="reading">
       <h2>Reading</h2>
       <p>
-        <strong>Read</strong> is the shelf: everything installed, grouped by
-        tradition, each section collapsible. Bibles sit at the top rather than in
-        alphabetical order.
+        <strong>Library</strong> lists everything installed, grouped by
+        tradition. Bibles sit at the top rather than in alphabetical order.
       </p>
       <ul>
         <li><strong>Swipe a work right</strong> to pin it to the top of the shelf.</li>
@@ -185,24 +182,12 @@
     <section id="search">
       <h2>Searching</h2>
       <p>
-        The field at the bottom of the Read shelf does two things in sequence.
-        As you type it <strong>filters the shelf</strong> by work and author. If
-        nothing on the shelf matches, it offers to
-        <strong>search inside the texts</strong>. Press return, and it does.
-      </p>
-      <h3>Why there are two kinds of search</h3>
-      <p>
-        Full-text search (SQLite FTS5) nails exact terminology (<code>homoousion</code>,
-        a quoted phrase, a proper name) but returns nothing when your words and
-        the text's words differ. Embeddings match meaning across vocabulary, but
-        drift on rare proper nouns and can rank a merely topical passage above an
-        exact quotation.
+        Use <strong>Library</strong> to filter titles and authors. Use
+        <strong>Search</strong> to look inside every installed work.
       </p>
       <p>
-        Council runs both and fuses the two rankings by
-        <strong>reciprocal rank</strong> rather than by score, because BM25 and
-        cosine similarity are on incomparable scales. The embedding model runs
-        on your device, so nothing is sent anywhere to search.
+        Exact-phrase and semantic search run together on your device, so you can
+        find the words you remember or ideas related to them.
       </p>
     </section>
 
@@ -210,24 +195,15 @@
     <section id="ask">
       <h2>Asking questions</h2>
       <p>
-        <strong>Ask</strong> is retrieval-augmented: your question is matched
-        against the library by full-text and semantic search, the two
-        result sets are fused, and the passages are handed to whichever model you
-        have configured, along with an instruction to answer out of them.
+        <strong>Ask</strong> finds relevant passages in your installed library
+        and gives them to the model you choose. Answers include numbered
+        citations that open the source passage.
       </p>
       <p>
-        Answers carry numbered citations. Each one names the work, its tradition
-        and its author, and tapping it opens the passage itself. Citations can be
-        turned off in <strong>Settings → Show Citations</strong>, though there is
-        rarely a reason to.
+        AI answers can be wrong or misattributed. Check the cited text.
       </p>
       <p>
-        Council states under every answer that it was written by a language model
-        and can be wrong or misattributed. That is not boilerplate; it is why the
-        citations are there.
-      </p>
-      <p>
-        Conversations are kept in <strong>Chat history</strong> in the sidebar.
+        Conversations are kept in <strong>Chat history</strong>.
       </p>
     </section>
 

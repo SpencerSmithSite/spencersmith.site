@@ -204,13 +204,14 @@ surface the `corpus-vNN` releases, which are corpus data rather than the app.
 `public/council/assets/img/screens/*.webp` are real captures of the app running
 the real library, taken from the iOS app, resized to 600px wide (600 × 1305)
 and converted to WebP. The current set is six screens: home, library, reader,
-ask, theme and notes.
+ask, theme and notes. Home has light and dark captures that follow the site's
+theme toggle.
 
 ```bash
 cwebp -q 82 -resize 600 0 shot.jpeg -o public/council/assets/img/screens/name.webp
 ```
 
-Slides — image, alt text and caption together — are declared at the top of
+Slides — image, alt text and label together — are declared at the top of
 `assets/js/carousel.js`. Adding one is a single entry.
 
 ## The request form
@@ -236,16 +237,14 @@ footer, it belongs outside that wrapper.
 ## Theming
 
 The Council site has its own light/dark toggle, independent of the rest of the
-site. Every colour is a custom property declared twice in
-`assets/css/site.css`; nothing below those blocks names a literal colour. The
-palette comes from the app's own icon: the indigo is kept for buttons, and the
-gold of the cross carries links, the current page and hover states. The paper
-texture is three SVG noise tiles in `--paper`, drawn by the browser, with a
-lighter set for dark mode.
+site. Every colour is a custom property declared for light and dark in
+`assets/css/site.css`. The palette comes from the app itself: ivory and charcoal
+grounds, dark or pale ink, and one slate-blue accent. Surfaces are flat, with
+hairline borders and no paper texture.
 
-The logo is `assets/img/logo.svg` (ink book, gilt cross). The nav draws the same
+The logo is `assets/img/logo.svg` (ink book, slate cross). The nav draws the same
 paths inline so the ink follows the theme; `assets/img/favicon.svg` is the flat
-indigo tile used for the browser tab.
+slate tile used for the browser tab.
 
 The theme is applied by a **blocking inline script in each page's `<head>`**, not
 by the deferred `site.js`. Anything deferred runs after first paint, and a
