@@ -212,7 +212,15 @@ cwebp -q 82 -resize 600 0 shot.jpeg -o public/council/assets/img/screens/name.we
 ```
 
 Slides — image, alt text and label together — are declared at the top of
-`assets/js/carousel.js`. Adding one is a single entry.
+`assets/js/carousel.js`. Adding one is a single entry. When replacing a capture,
+give it a fresh filename; browsers can otherwise keep showing the cached image.
+
+## Sharing
+
+Every page has a canonical URL plus Open Graph and Twitter metadata. They share
+`assets/img/share.png`, a 1200 × 630 PNG with absolute production URLs. Its
+source is `docs/council-share-card.html`; open it at a 1200 × 630 viewport and
+capture the page to regenerate the PNG.
 
 ## The request form
 
