@@ -12,60 +12,46 @@
 
   var SLIDES = [
     {
-      src: "assets/img/screens/chat-answer.webp",
-      alt: "An answer to 'Compare views on baptism', headed 'Comparison of Views on Baptism Across the Sources', quoting Augustine against the Donatists with numbered citations",
-      title: "One question, every tradition",
+      src: "assets/img/screens/home.webp",
+      alt: "The Council home screen with a daily verse from Romans 15:13, current reading in Romans 8 and a recently opened work by Thomas Aquinas",
+      title: "Start where you left off",
       caption:
-        "Ask once and the answer draws on all of them: here Augustine, Aquinas and the Westminster Confession on the same question.",
-    },
-    {
-      src: "assets/img/screens/chat-sources.webp",
-      alt: "The sources list beneath an answer: six numbered citations, each labelled with its tradition and author",
-      title: "Every claim is footnoted",
-      caption:
-        "Each citation names the work, its tradition and its author, and opens the passage itself. The disclaimer under it is the app's own.",
-    },
-    {
-      src: "assets/img/screens/read-shelf.webp",
-      alt: "The Read shelf: a pinned work at the top, then works grouped under Scripture, Anglican, Baptist and Catholic headings",
-      title: "A shelf, not a file browser",
-      caption:
-        "Everything installed, grouped by tradition. Swipe a work right to pin it to the top, left to star it.",
-    },
-    {
-      src: "assets/img/screens/search.webp",
-      alt: "Search results for 'justification' spanning Aquinas's Summa and Watson's Body of Divinity, each labelled with its tradition",
-      title: "Full-text and semantic search",
-      caption:
-        "Exact phrases and proper names come from FTS5; meaning comes from on-device embeddings. The two rankings are fused.",
-    },
-    {
-      src: "assets/img/screens/reader.webp",
-      alt: "Thomas Watson's Body of Divinity open at the article on justification, with a provenance card naming the tradition, rights and source URL",
-      title: "Provenance on every page",
-      caption:
-        "The reader shows which tradition a work belongs to, what its rights are and exactly where the text came from.",
-    },
-    {
-      src: "assets/img/screens/reader-annotate.webp",
-      alt: "A selected paragraph in the reader with a floating toolbar offering copy, share, highlight colours, a note and an AI question",
-      title: "Mark it up as you read",
-      caption:
-        "Tap a passage for highlight colours, a note, a bookmark, or a question about that passage without losing your place.",
+        "A daily verse, your current reading and recent works on one quiet home screen.",
     },
     {
       src: "assets/img/screens/library.webp",
-      alt: "The Library screen listing Creeds & Confessions at 8.5 MB (the app labels sizes in mebibytes) and several Bible translations, each with a description and a download button",
-      title: "Take only what you need",
+      alt: "The Library screen with a search field, a pinned-works area and the King James Version listed under Scripture",
+      title: "A shelf, not a file browser",
       caption:
-        "Forty-three collections, from 0.7 MB to 107 MB. Nothing downloads twice, however many collections a work belongs to.",
+        "The King James Bible is built in. Add collections when you want them, then pin the works you return to.",
     },
     {
-      src: "assets/img/screens/ai-backend.webp",
-      alt: "The AI Backend screen offering search-only, Ollama with a host and model field, and your own API key",
-      title: "You choose the engine",
+      src: "assets/img/screens/reader.webp",
+      alt: "Psalms 23 open in the Council reader, with contents, text-size and bookmark controls above the King James text",
+      title: "Read without clutter",
       caption:
-        "Search-only by default. Point it at Ollama on your own machine, or at a provider you hold the key for.",
+        "A distraction-free reader with text controls, bookmarks and the table of contents close at hand.",
+    },
+    {
+      src: "assets/img/screens/ask.webp",
+      alt: "The Ask screen with suggested questions about the Trinity, baptism, Augustine on grace and the Nicene Creed",
+      title: "Ask across your library",
+      caption:
+        "Draw on the works you have installed, with suggested questions to get you started.",
+    },
+    {
+      src: "assets/img/screens/theme.webp",
+      alt: "Theme settings with dark appearance and the slate-blue accent selected, above a list of reading themes",
+      title: "Make it your own",
+      caption:
+        "Light, dark or system appearance, with accent colours and reading themes to suit you.",
+    },
+    {
+      src: "assets/img/screens/notes.webp",
+      alt: "The Notes screen with Notes and Highlights tabs, a search field and instructions for adding a note while reading",
+      title: "Keep your place—and your thoughts",
+      caption:
+        "Write notes against any verse or paragraph, then find them alongside your highlights.",
     },
   ];
 
@@ -86,7 +72,7 @@
       slide.src +
       '" alt="' +
       slide.alt.replace(/"/g, "&quot;") +
-      '" width="600" height="1346" loading="' +
+      '" width="600" height="1305" loading="' +
       (i === 0 ? "eager" : "lazy") +
       '"></div></div>' +
       '<figcaption class="slide__caption"><h3>' +

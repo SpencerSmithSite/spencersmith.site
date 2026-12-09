@@ -202,13 +202,12 @@ surface the `corpus-vNN` releases, which are corpus data rather than the app.
 ## Screenshots
 
 `public/council/assets/img/screens/*.webp` are real captures of the app running
-the real library, taken from the Android release build, resized to 600px wide and
-converted to WebP (528 KB for all eight).
+the real library, taken from the iOS app, resized to 600px wide (600 × 1305)
+and converted to WebP. The current set is six screens: home, library, reader,
+ask, theme and notes.
 
 ```bash
-adb exec-out screencap -p > shot.png
-sips --resampleWidth 600 shot.png
-cwebp -q 82 shot.png -o public/council/assets/img/screens/name.webp
+cwebp -q 82 -resize 600 0 shot.jpeg -o public/council/assets/img/screens/name.webp
 ```
 
 Slides — image, alt text and caption together — are declared at the top of
