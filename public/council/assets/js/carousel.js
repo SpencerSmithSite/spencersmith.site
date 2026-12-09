@@ -18,12 +18,12 @@
       title: "Home",
     },
     {
-      src: "assets/img/screens/library.webp",
+      src: "assets/img/screens/library-installed.webp",
       alt: "The Library screen with a search field, a pinned-works area and the King James Version listed under Scripture",
       title: "Library",
     },
     {
-      src: "assets/img/screens/reader.webp",
+      src: "assets/img/screens/reader-psalms.webp",
       alt: "Psalms 23 open in the Council reader, with contents, text-size and bookmark controls above the King James text",
       title: "Reader",
     },
