@@ -80,8 +80,18 @@
   color: var(--text-faint);
 }
 
+/* The last grid column is `auto`, so it is as wide as its widest line. A
+   long alternative-download link (the older-Mac one) made that the whole
+   card and squeezed the text column to a word per line; capped, the link
+   wraps under the button instead. Wide screens only: stacked, the action
+   spans the card. */
 .primary__action {
   text-align: center;
+}
+@media (min-width: 761px) {
+  .primary__action {
+    max-width: 20rem;
+  }
 }
 
 .primary__meta {
@@ -114,6 +124,7 @@
    edge, ending ~100px short of the buttons above it. */
 .platform__action {
   text-align: right;
+  max-width: 20rem;
 }
 
 /* sha256 beside a download. The prefix stays visible; the full digest is in
@@ -240,6 +251,7 @@
   }
   .platform__action {
     grid-column: 1 / -1;
+    max-width: none;
   }
   .platform__action .btn {
     width: 100%;
