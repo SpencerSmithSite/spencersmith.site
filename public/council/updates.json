@@ -20,8 +20,12 @@
     "",
     "Linux also has a `deb` object (url, bytes, sha256) for the Debian package",
     "the download page offers beside the AppImage. The installed app only reads",
-    "kind, url, bytes, sha256, version and build on a platform, and ignores",
-    "every other key, so `deb` does not change what an update installs.",
+    "kind, url, bytes, sha256, version, build and minimum_os on a platform, and",
+    "ignores every other key, so `deb` does not change what an update installs.",
+    "",
+    "`minimum_os` (\"26.0\") is the oldest iOS or macOS a release runs on.",
+    "Builds from council PR #130 on skip a release their system is too old for.",
+    "The 2026.10.29 Flutter builds don't read it, which is why the notes say it.",
     "",
     "Served from the site rather than the GitHub releases API because app",
     "releases here are marked pre-release (the corpus releases are what",
@@ -34,13 +38,14 @@
   "version": "2026.12.9",
   "build": 9,
 
-  "notes": "Quiet, a calmer new look with a new icon; a native app for iPhone, iPad and Mac; read-aloud; and transparency on Windows and Linux.",
+  "notes": "Quiet, a calmer new look with a new icon; a native app for iPhone, iPad and Mac; read-aloud; and transparency on Windows and Linux. On a Mac it needs macOS 26 or later; on an older Mac, keep the version you have.",
   "url": "https://www.spencersmith.site/council/download.html",
 
   "platforms": {
     "ios": {
       "kind": "store",
       "url": "https://testflight.apple.com/join/JZ1k29YE",
+      "minimum_os": "26.0",
       "version": "2026.12.9",
       "build": 9
     },
@@ -53,6 +58,7 @@
     "macos": {
       "kind": "download",
       "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.9/Council-macos.dmg",
+      "minimum_os": "26.0",
       "version": "2026.12.9",
       "build": 9,
       "bytes": 64399076,

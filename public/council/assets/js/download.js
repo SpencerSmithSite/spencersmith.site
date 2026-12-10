@@ -73,6 +73,18 @@
       version: "2026.12.9",
       sha256: "fd319a494959c6e91b7159d4a975f6ceebcb4a2fa2f6c0b5e1d66e948df4130a",
       note: "Signed and notarised by Apple: it opens with a double-click.",
+      // macOS 12 to 15 can't run the native app (Apple's numbering then jumps to
+      // 26). 2026.10.29, the last Flutter build, still runs there and stays on
+      // GitHub for them. Its updater can't tell which macOS it is on, hence the
+      // manifest's notes too. It is not notarised, and macOS 15 dropped the
+      // right-click bypass, so the label names the one that works on all four.
+      alt: {
+        label:
+          "On macOS 12 to 15? Council 2026.10.29 (.dmg, 56 MB, Apple silicon). " +
+          "If macOS blocks it, choose Open Anyway in its security settings.",
+        url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.10.29/Council-macos.dmg",
+        sha256: "d87bf940eba99f1f9ca399675db36b169119969d122d1534ca5471eb2c71b5b4",
+      },
       icon:
         '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M2 20h20"/>',
     },
