@@ -49,6 +49,15 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: "/council/", destination: "/council/index.html" },
+      // The apps' list of downloadable local models. Served from the app
+      // repository rather than copied here, so merging a model change there
+      // (by hand, or the weekly model check's pull request) is what puts it
+      // live, with one copy to keep right. See docs/council-site.md.
+      {
+        source: "/council/models.json",
+        destination:
+          "https://raw.githubusercontent.com/SpencerSmithSite/council/main/models/catalogue.json",
+      },
     ]
   },
 

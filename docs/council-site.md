@@ -269,3 +269,18 @@ python3 -m http.server 8123 --directory public/council
 It must be served over HTTP rather than opened as a file — `sources.html`
 fetches `sources.json`, and browsers block `fetch` from `file://`. Every other
 page works opened directly.
+
+## The local model list (`models.json`)
+
+`/council/models.json` is the list of models the app offers for download. It
+is not a file here: `next.config.mjs` rewrites it to `models/catalogue.json` on
+the app repository's `main` branch, so a model change goes live when it is
+merged there, and the app's own tests have already parsed it in both apps.
+Both apps check it at most once a day and use it from the next launch; if it
+can't be fetched or makes no sense they use the list built into the app.
+
+Each model has one build per runtime: `mlx` for the Apple app and `litertlm`
+for Android, Windows and Linux, each pinned to a Hugging Face commit with every
+file's size and SHA-256. `minAppVersion` on a build holds the model back until
+the app can run it; `replaces` names the ids a model supersedes. Changing a
+model's files means a new id, never an edit to an existing one.
