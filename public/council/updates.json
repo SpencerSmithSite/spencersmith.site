@@ -31,46 +31,48 @@
   ],
 
   "schema": 1,
-  "version": "2026.10.29",
-  "build": 8,
+  "version": "2026.12.9",
+  "build": 9,
 
-  "notes": "Seven branches of the church in one library of 734 sources, a Stop button that stops, and search that keeps Greek and accented names. Downloaded collections need downloading again once.",
+  "notes": "Quiet, a calmer new look with a new icon; a native app for iPhone, iPad and Mac; read-aloud; and transparency on Windows and Linux.",
   "url": "https://www.spencersmith.site/council/download.html",
 
   "platforms": {
     "ios": {
       "kind": "store",
       "url": "https://testflight.apple.com/join/JZ1k29YE",
-      "version": "2026.8.2",
-      "build": 7
+      "version": "2026.12.9",
+      "build": 9
     },
     "android": {
       "kind": "download",
-      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.10.29/Council-android.apk",
-      "bytes": 160671657,
-      "sha256": "7f32c540da4225f3d9e62e41b1a2bb79eb00f768e9d7ad24968d0516505f1675"
+      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.9/Council-android.apk",
+      "bytes": 162764017,
+      "sha256": "77270485445c4eac4acd5327eb7a5ce558a4cbdc8e50be7a7104573310c88751"
     },
     "macos": {
       "kind": "download",
-      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.10.29/Council-macos.dmg",
-      "bytes": 59460393,
-      "sha256": "d87bf940eba99f1f9ca399675db36b169119969d122d1534ca5471eb2c71b5b4"
+      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.9/Council-macos.dmg",
+      "version": "2026.12.9",
+      "build": 9,
+      "bytes": 64399076,
+      "sha256": "fd319a494959c6e91b7159d4a975f6ceebcb4a2fa2f6c0b5e1d66e948df4130a"
     },
     "windows": {
       "kind": "download",
-      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.10.29/Council-windows-setup.exe",
-      "bytes": 76114540,
-      "sha256": "79d6607069aa34ec704dbfc13e6680ab8b95247ae9dccf3d530112284f0f670d"
+      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.9/Council-windows-setup.exe",
+      "bytes": 76684114,
+      "sha256": "e4d9c34c6bfde90276f81fd591ed8a1eb71aedfa66fd6a60b29db2b23f586eed"
     },
     "linux": {
       "kind": "download",
-      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.10.29/Council-linux-x86_64.AppImage",
-      "bytes": 68733432,
-      "sha256": "aac10ff07b55ffadb8d12b4e386045d0baa74b0aa835e4d5ef6dd756c46fbc70",
+      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.9/Council-linux-x86_64.AppImage",
+      "bytes": 69442040,
+      "sha256": "81badc275e2ee413aa8c176f0d41fe1d8290ac662bdc5dceef2e682ff6e0e791",
       "deb": {
-        "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.10.29/Council-linux-amd64.deb",
-        "bytes": 60239728,
-        "sha256": "111f5570020337d96fc1f7770396b9e9aac7636de39053aaa4e97d6035b1a5c8"
+        "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.9/Council-linux-amd64.deb",
+        "bytes": 60889186,
+        "sha256": "a0726843a002888f6ba2da3e7ce62191db4148368d6628e0a16d1513ed9a9f09"
       }
     }
   }

@@ -135,19 +135,13 @@ about: the figure changed because of a *dependency*, not a deliberate decision
 about which devices to support, and nothing would have prompted anyone to come
 and update this page.
 
-The macOS DMG is signed with the Developer ID certificate and has the hardened
-runtime enabled, but is **not notarised** — notarisation needs Apple credentials
-that only Spencer can supply. Until it is, Gatekeeper refuses the app on a plain
-double-click, which is what the platform's `note` warns about. Notarise with:
-
-```bash
-xcrun notarytool submit Council-macos.dmg \
-  --apple-id <apple-id> --team-id Y2Q5JVG8X5 --password <app-specific-password> \
-  --wait
-xcrun stapler staple Council-macos.dmg
-```
-
-Then re-upload the DMG with `gh release upload … --clobber` and drop the `note`.
+From 2026.12.9 the Mac app is the native SwiftUI build, and its DMG is signed
+with the Developer ID certificate, notarised and stapled by
+`apple/scripts/release-mac.sh` in the council repo (keychain profile
+`council-notary`), so Gatekeeper opens it on a plain double-click. The script
+prints the `macos` entry for `updates.json`. The iPhone and iPad app is native
+from the same release too: both now require OS 26, read off the deployment
+target.
 
 ## Windows and Linux
 
