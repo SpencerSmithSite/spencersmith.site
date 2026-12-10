@@ -11,11 +11,12 @@ public/council/
   sources.html    Every work in the library, searchable, plus a request form
   docs.html       How the app works, Ollama setup, getting an API key
   download.html   OS detection, then every platform
+  beta.html       TestFlight sign-up form for iPhone and iPad (/council/beta)
   assets/         css, js, data, images — no build step, no dependencies
 ```
 
-It is plain HTML, CSS and vanilla JavaScript. Next.js does not build it, lint it
-or know it exists — it is copied verbatim into the deployment as a static asset,
+It is plain HTML, CSS and vanilla JavaScript. Apart from the beta sign-up's two
+API routes (below), Next.js does not build it, lint it or know it exists — it is copied verbatim into the deployment as a static asset,
 so editing a page is editing that page.
 
 ## Why `/council/` is special in `next.config.mjs`
@@ -269,3 +270,42 @@ python3 -m http.server 8123 --directory public/council
 It must be served over HTTP rather than opened as a file — `sources.html`
 fetches `sources.json`, and browsers block `fetch` from `file://`. Every other
 page works opened directly.
+
+## Beta sign-ups (`/council/beta`)
+
+The link to share on social media is **<https://www.spencersmith.site/council/beta>**
+(rewritten to `beta.html` in `next.config.mjs`). An inline script in its
+`<head>` sends anyone who is not on an iPhone or iPad to `download.html` before
+first paint, using the same iPad-calls-itself-a-Mac test as `download.js`. Add
+`?stay` to look at the page from a desktop. Link previews read the page's Open
+Graph tags without running the script.
+
+iPhone and iPad visitors leave an email and, optionally, a first and last name.
+The form posts JSON to `app/api/council/beta/route.ts`, which checks it
+(`lib/council-beta.ts`) and saves it as one small JSON file in a **private
+Vercel Blob store**, at `council-beta/<sha256 of the email>.json`. Private
+means there is no public URL; signing up twice updates the same file. No inbox
+address appears anywhere on the page.
+
+To see them, open
+**<https://www.spencersmith.site/api/council/beta/signups>**. The browser asks
+for a password: any user name, and the value of the `COUNCIL_BETA_PASSWORD`
+environment variable. With that variable unset the page refuses everyone. From
+there:
+
+- **Download for TestFlight** is the CSV App Store Connect imports (first name,
+  last name, email; no header). In App Store Connect: the app, TestFlight, the
+  external group, the add button next to Testers, then Import from CSV.
+- **Download everything** adds sign-up dates and the device.
+- **Signed up since** narrows both to the people who are new since the last
+  import.
+
+Setup, once, in the Vercel project:
+
+1. Storage: a Blob store with **Private** access, connected to this project in
+   all environments. On Vercel the SDK then signs in with the project's OIDC
+   token, so there is no token to copy.
+2. Settings, Environment Variables: `COUNCIL_BETA_PASSWORD`, then redeploy.
+
+The store can also be browsed in the Vercel dashboard (Storage, the store,
+Browser), which is a fallback if the password is lost.

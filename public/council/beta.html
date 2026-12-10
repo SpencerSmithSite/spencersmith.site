@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Council on iPhone and iPad</title>
+<meta name="description" content="Council is in beta on iPhone and iPad. Leave your email and Apple will send you a TestFlight invitation.">
+<link rel="canonical" href="https://www.spencersmith.site/council/beta">
+<meta property="og:site_name" content="Council">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.spencersmith.site/council/beta">
+<meta property="og:title" content="Help test Council on iPhone and iPad">
+<meta property="og:description" content="Read, search and ask about hundreds of public-domain Christian works, on your device. Join the beta.">
+<meta property="og:image" content="https://www.spencersmith.site/council/assets/img/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Council — Christian theology research, on your device">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Help test Council on iPhone and iPad">
+<meta name="twitter:description" content="Read, search and ask about hundreds of public-domain Christian works, on your device. Join the beta.">
+<meta name="twitter:image" content="https://www.spencersmith.site/council/assets/img/share.png">
+<meta name="twitter:image:alt" content="Council — Christian theology research, on your device">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<script>
+/* Only iPhone and iPad visitors stay: the beta is TestFlight, which is iOS
+ * only. Everyone else goes straight to the download page, which leads with
+ * their own platform. This runs before first paint so they never see the form.
+ * Same test as download.js: an iPad since iPadOS 13 reports itself as a Mac,
+ * and the tell is the touchscreen. ?stay keeps anyone here (for checking the
+ * page from a desktop). Link previews read the tags above without running it. */
+(function(){try{
+  var ua=navigator.userAgent||"",p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";
+  var ios=/iPhone|iPod|iPad/.test(ua)||(/Mac/.test(p+ua)&&navigator.maxTouchPoints>1);
+  if(!ios&&!/[?&]stay\b/.test(location.search))location.replace("download.html");
+}catch(e){}})();
+(function(){try{var t=localStorage.getItem('council-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/beta.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" viewBox="2 0 28 28" aria-hidden="true">
+        <path d="M15.1 11.6C12.3 10 8.4 9.5 4 9.9v15.2c4.4-.4 8.3.1 11.1 1.7zM16.9 11.6c2.8-1.6 6.7-2.1 11.1-1.7v15.2c-4.4-.4-8.3.1-11.1 1.7z"/>
+        <path class="brand__cross" d="M16 0.9 17.35 1.9 16.6 2.7 16.6 3.3 17.3 3.3 18.1 2.55 19.1 3.9 18.1 5.25 17.3 4.5 16.6 4.5 16.6 8.6 17.35 9.4 16 10.4 14.65 9.4 15.4 8.6 15.4 4.5 14.7 4.5 13.9 5.25 12.9 3.9 13.9 2.55 14.7 3.3 15.4 3.3 15.4 2.7 14.65 1.9z"/>
+      </svg>
+      Council
+    </a>
+    <button class="icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <ul class="nav__links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="sources.html">Sources</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a href="download.html">Download</a></li>
+    </ul>
+    <button class="icon-btn js-theme" type="button" aria-label="Switch theme">
+      <svg class="icon-btn__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-btn__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="beta">
+
+  <section class="beta__head">
+    <div class="wrap">
+      <img class="beta__icon" src="assets/img/app-icon.png" alt="" width="88" height="88">
+      <p class="beta__eyebrow ui">Beta for iPhone and iPad</p>
+      <h1>Help test Council</h1>
+      <p class="lede">
+        Read, search and ask about <span data-stat="sources">734</span>
+        public-domain Christian works, all on your device. Leave your email and Apple will send you an
+        invitation to try it through TestFlight.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap beta__body">
+    <div class="glass" id="signup">
+      <form class="beta-form ui" id="beta-form" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com">
+        </label>
+        <div class="form__row">
+          <label class="field">
+            <span>First name <em>optional</em></span>
+            <input type="text" name="firstName" autocomplete="given-name" maxlength="60">
+          </label>
+          <label class="field">
+            <span>Last name <em>optional</em></span>
+            <input type="text" name="lastName" autocomplete="family-name" maxlength="60">
+          </label>
+        </div>
+        <!-- Never seen by people. A bot that fills it in is thanked and ignored. -->
+        <div class="form__gotcha" aria-hidden="true">
+          <label for="beta-website">Leave this field empty</label>
+          <input type="text" id="beta-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn--primary" type="submit">Join the beta</button>
+        <p class="form__status" id="beta-status" role="status" aria-live="polite"></p>
+        <p class="beta-form__fine">
+          Your email is used only to send your TestFlight invitation. It isn’t
+          shared or used for anything else.
+        </p>
+      </form>
+
+      <div class="beta-done ui" id="beta-done" hidden tabindex="-1">
+        <svg class="beta-done__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="m8 12.25 2.75 2.75L16 9.5"/></svg>
+        <h2>You’re on the list</h2>
+        <p>
+          Watch for an email from TestFlight. It can take a day or two, because
+          each new build is checked by Apple first.
+        </p>
+        <a class="btn btn--primary" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight now</a>
+      </div>
+    </div>
+
+    <ol class="steps ui" aria-label="How it works">
+      <li><span><strong>Sign up</strong> here with your email.</span></li>
+      <li><span><strong>Get TestFlight</strong>, Apple’s free app for trying apps before release.</span></li>
+      <li><span><strong>Open the invitation</strong> on your iPhone or iPad and tap Accept, then Install.</span></li>
+    </ol>
+
+    <p class="beta__needs ui">
+      Needs iOS or iPadOS 26 or later. Not on iPhone?
+      <a href="download.html">Get Council for your device</a>.
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <strong>Council</strong><br>
+      Built by <a href="https://spencersmith.site">Spencer Smith</a>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="sources.html">Sources</a>
+      <a href="docs.html">Docs</a>
+      <a href="download.html">Download</a>
+      <a href="https://github.com/SpencerSmithSite/council">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/stats.js" defer></script>
+<script src="assets/js/beta.js" defer></script>
+</body>
+</html>

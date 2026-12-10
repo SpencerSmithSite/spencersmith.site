@@ -49,6 +49,9 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: "/council/", destination: "/council/index.html" },
+      // The TestFlight sign-up page, at a short address for social posts. Its
+      // relative asset links resolve against /council/ either way.
+      { source: "/council/beta", destination: "/council/beta.html" },
     ]
   },
 
