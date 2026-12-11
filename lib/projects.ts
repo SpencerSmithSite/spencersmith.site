@@ -25,7 +25,7 @@ export const projects: Project[] = [
     id: "council",
     title: "Council",
     description:
-      "An offline-first Flutter app for Christian theology research. Ships with the complete KJV and downloads from a library of 687 works — the Church Fathers, the ecumenical councils, Calvin, Owen, Spurgeon — then answers questions with on-device AI grounded in the texts.",
+      "Bible & Christian Theology Research: an offline-first app for iPhone, iPad, Mac, Android, Windows and Linux. Ships with the complete KJV and downloads from a library of 687 works — the Church Fathers, the ecumenical councils, Calvin, Owen, Spurgeon — then answers questions with on-device AI grounded in the texts.",
     image: "/photos/Council.jpg",
     tags: ["Flutter", "Dart", "Offline-First", "Local AI"],
     links: {
