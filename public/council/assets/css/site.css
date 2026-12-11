@@ -4,7 +4,7 @@
  * toolchain would cost more than it saves and would put a `node_modules` between
  * the author and a one-line copy edit.
  *
- * The site follows the app's visual language: flat ivory or charcoal grounds,
+ * The site follows the app's Quiet design: a white page or a blue-grey night,
  * serif text, a restrained sans interface and one slate-blue accent. Hairline
  * rules and spacing provide structure instead of cards and decoration.
  *
@@ -12,6 +12,15 @@
  *
  * Spacing sits on a 4px grid: 0.25rem steps.
  */
+
+/* The wordmark is set in the app's display face, self-hosted (OFL). */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/InstrumentSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ---------------------------------------------------------------- palette -- */
 
@@ -40,20 +49,20 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --bg: #f0f0ee;
+  --bg: #f7f6f3;
   --surface: rgb(255 255 255 / 0.48);
-  --surface-solid: #f7f7f5;
+  --surface-solid: #ffffff;
   --surface-2: rgb(26 29 36 / 0.05);
   --border: rgb(26 29 36 / 0.12);
   --border-strong: rgb(26 29 36 / 0.2);
 
-  --text: #1a1d24;
-  --text-dim: #686d74;
-  --text-faint: #686d74;
+  --text: #1a1d22;
+  --text-dim: #646a73;
+  --text-faint: #646a73;
 
-  --accent: #4f6f88;
-  --accent-hover: #3c5a70;
-  --accent-soft: rgb(79 111 136 / 0.12);
+  --accent: #3d5a80;
+  --accent-hover: #2f4866;
+  --accent-soft: rgb(61 90 128 / 0.12);
   --on-accent: #ffffff;
 
   --gilt: var(--accent);
@@ -72,21 +81,21 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #191e24;
+  --bg: #101419;
   --surface: rgb(255 255 255 / 0.035);
-  --surface-solid: #20262d;
+  --surface-solid: #171c22;
   --surface-2: rgb(227 232 238 / 0.06);
   --border: rgb(227 232 238 / 0.12);
   --border-strong: rgb(227 232 238 / 0.2);
 
-  --text: #ecefeb;
-  --text-dim: #a4abb2;
+  --text: #e6eaf0;
+  --text-dim: #97a1ae;
   --text-faint: #8e99a4;
 
-  --accent: #a7c2db;
-  --accent-hover: #c0d4e6;
-  --accent-soft: rgb(167 194 219 / 0.12);
-  --on-accent: #17212a;
+  --accent: #a9c2e6;
+  --accent-hover: #c3d5ee;
+  --accent-soft: rgb(169 194 230 / 0.12);
+  --on-accent: #101419;
 
   --gilt: var(--accent);
   --gold-ink: var(--accent);
@@ -106,21 +115,21 @@
   :root:not([data-theme]) {
     color-scheme: dark;
 
-    --bg: #191e24;
+    --bg: #101419;
     --surface: rgb(255 255 255 / 0.035);
-    --surface-solid: #20262d;
+    --surface-solid: #171c22;
     --surface-2: rgb(227 232 238 / 0.06);
     --border: rgb(227 232 238 / 0.12);
     --border-strong: rgb(227 232 238 / 0.2);
 
-    --text: #ecefeb;
-    --text-dim: #a4abb2;
+    --text: #e6eaf0;
+    --text-dim: #97a1ae;
     --text-faint: #8e99a4;
 
-    --accent: #a7c2db;
-    --accent-hover: #c0d4e6;
-    --accent-soft: rgb(167 194 219 / 0.12);
-    --on-accent: #17212a;
+    --accent: #a9c2e6;
+    --accent-hover: #c3d5ee;
+    --accent-soft: rgb(169 194 230 / 0.12);
+    --on-accent: #101419;
 
     --gilt: var(--accent);
     --gold-ink: var(--accent);
@@ -350,9 +359,9 @@ pre code {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.3125rem;
+  font-family: "Instrument Serif", var(--serif);
+  font-weight: 400;
+  font-size: 1.625rem;
   color: var(--text);
   text-decoration: none;
   margin-right: auto;
@@ -360,15 +369,28 @@ pre code {
 .brand:hover {
   color: var(--text);
 }
+/* The app icon, in its light or dark rendering to match the page. */
 .brand__mark {
   width: 32px;
   height: 32px;
   flex: none;
-  fill: currentColor;
 }
-/* The book is in ink, the cross in the same gilt as the quotation rules. */
-.brand__cross {
-  fill: var(--gilt);
+.brand__mark--dark {
+  display: none;
+}
+:root[data-theme="dark"] .brand__mark--light {
+  display: none;
+}
+:root[data-theme="dark"] .brand__mark--dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .brand__mark--light {
+    display: none;
+  }
+  :root:not([data-theme]) .brand__mark--dark {
+    display: block;
+  }
 }
 
 .nav__links {
