@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Council — Bible &amp; Christian Theology Research</title>
-<meta name="description" content="A private library of 734 public-domain Christian works with offline search, notes and AI answers that cite the text.">
+<meta name="description" content="Read Scripture and 734 public-domain Christian works, search them offline, keep notes, and ask questions answered from the texts themselves.">
 <link rel="canonical" href="https://www.spencersmith.site/council/">
 <meta property="og:site_name" content="Council">
 <meta property="og:type" content="website">
@@ -23,7 +23,8 @@
 <meta name="twitter:image:alt" content="Council — Bible &amp; Christian Theology Research">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Literata-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/home.css">
 <!-- Set the saved theme before first paint to avoid a light flash. -->
 <script>
@@ -32,123 +33,141 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="nav">
-  <div class="nav__inner">
-    <a class="brand" href="index.html">
-      <svg class="brand__mark" viewBox="2 0 28 28" aria-hidden="true">
-        <path d="M15.1 11.6C12.3 10 8.4 9.5 4 9.9v15.2c4.4-.4 8.3.1 11.1 1.7zM16.9 11.6c2.8-1.6 6.7-2.1 11.1-1.7v15.2c-4.4-.4-8.3.1-11.1 1.7z"/>
-        <path class="brand__cross" d="M16 0.9 17.35 1.9 16.6 2.7 16.6 3.3 17.3 3.3 18.1 2.55 19.1 3.9 18.1 5.25 17.3 4.5 16.6 4.5 16.6 8.6 17.35 9.4 16 10.4 14.65 9.4 15.4 8.6 15.4 4.5 14.7 4.5 13.9 5.25 12.9 3.9 13.9 2.55 14.7 3.3 15.4 3.3 15.4 2.7 14.65 1.9z"/>
-      </svg>
-      Council
-    </a>
-    <button class="icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
-    <ul class="nav__links" id="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="sources.html">Sources</a></li>
-      <li><a href="docs.html">Docs</a></li>
-      <li><a href="download.html">Download</a></li>
-    </ul>
-    <button class="icon-btn js-theme" type="button" aria-label="Switch theme">
-      <svg class="icon-btn__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg class="icon-btn__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
-  </div>
-</header>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Council home"><img class="on-light" src="assets/img/icon-light.webp" alt="" width="32" height="32"><img class="on-dark" src="assets/img/icon-dark.webp" alt="" width="32" height="32">Council</a>
+  <ul>
+    <li class="keep"><a href="sources.html">Sources</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="https://github.com/SpencerSmithSite/council">GitHub</a></li>
+  </ul>
+  <button class="theme js-theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+  <a class="btn btn-primary btn-small" href="download.html">Download</a>
+</div></header>
 
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero__inner">
-      <div class="hero__copy">
-        <h1>Bible &amp; Christian theology research,<br>on your device</h1>
-        <p class="hero__lede">
-          Read <span data-stat="sources">734</span> public-domain Christian works,
-          search them offline, and ask questions with answers that cite the text.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="download.html">Download Council</a>
-          <a class="btn btn--ghost" href="sources.html">Browse the library</a>
-        </div>
-        <p class="hero__meta ui">Free · No account · KJV included</p>
-      </div>
+  <section class="title">
+    <div class="book" role="img" aria-label="The Council logo: an open book whose gutter forms a cross">
+      <svg class="l" viewBox="180 270 332 430" aria-hidden="true"><path d="M495.2 337.28C426.88 288 312.64 267.84 191.68 285.76V641.92C312.64 626.24 426.88 639.68 495.2 686.72V453.76H430.24V420.16H495.2Z"/></svg>
+      <svg class="r" viewBox="512 270 332 430" aria-hidden="true"><path d="M528.8 337.28C597.12 288 711.36 267.84 832.32 285.76V641.92C711.36 626.24 597.12 639.68 528.8 686.72V453.76H593.76V420.16H528.8Z"/></svg>
+    </div>
+    <h1>Council</h1>
+    <p class="tag">Bible &amp; Christian Theology Research</p>
+    <p class="lede">Read Scripture and <span data-stat="sources">734</span> Christian classics, from Augustine to Spurgeon. Search them offline, keep notes as you go, and ask questions answered from the texts themselves.</p>
+    <div class="acts">
+      <a class="btn btn-primary" href="download.html">Download Council</a>
+      <a class="btn btn-quiet" href="sources.html">Browse the library</a>
+    </div>
+    <p class="meta">Free and open source. No account.</p>
+    <div class="desk">
+      <img class="window on-light" src="assets/img/screens/mac-home-light.webp" alt="Council on a Mac: the Home page with the day's verse, Romans 8 in progress and recent reading" width="1600" height="1000">
+      <img class="window on-dark" src="assets/img/screens/mac-home-dark.webp" alt="Council on a Mac in dark mode: the Home page with the day's verse and recent reading" width="1600" height="1000">
+    </div>
+  </section>
 
-      <div class="hero__shot">
-        <div class="phone">
-          <div class="phone__screen">
-            <img class="theme-image theme-image--light" src="assets/img/screens/home-light.webp" alt="The Council home screen with a daily verse, current reading and recent works" width="600" height="1305">
-            <img class="theme-image theme-image--dark" src="assets/img/screens/home.webp" alt="The Council home screen with a daily verse, current reading and recent works" width="600" height="1305">
+  <section class="ribbon" aria-label="Some of the works in Council">
+    <div class="row" id="r1"></div>
+    <div class="row back" id="r2"></div>
+    <p>A few of the <span data-stat="sources">734</span> works. <a href="sources.html">Browse them all</a></p>
+  </section>
+
+  <section class="ask" id="ask">
+    <div class="wrap">
+      <div class="ask-top">
+        <h2>Ask anything. Every answer shows its sources.</h2>
+        <p class="lede">Ask in plain words. Council answers from the books in your library, and the passage behind each claim is one tap away.</p>
+      </div>
+      <div class="demo open" id="demo" aria-label="A replay of a real question asked in Council">
+        <div class="chat">
+          <div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><b>Ask</b><button class="btn btn-quiet replay" id="replay" type="button">Replay</button></div>
+          <div class="log" aria-live="polite">
+            <div class="q on" id="q">Why does Augustine say our hearts are restless until they rest in God?</div>
+            <div class="thinking" id="think"><i></i>Searching your library</div>
+            <div class="ans" id="ans">Augustine explains that human hearts are restless until they rest in God because God made us for Himself<sup>[4]</sup>. He notes that while man bears the witness of sin and mortality, he is moved to delight in praising God, recognizing that God's power and wisdom have no end<sup>[4]</sup>. The restlessness stems from the desire to find rest in God, as expressed in the phrase “our hearts are restless until they rest in You”<sup>[4]</sup>.</div>
+            <div class="src on" id="src">
+              <h4>Sources</h4>
+              <ol>
+                <li>[1] Letters <span>Augustine of Hippo</span><em>Early Church</em></li>
+                <li>[2] Letters <span>Augustine of Hippo</span><em>Early Church</em></li>
+                <li>[3] Acts or Disputation Against Fortunatus <span>Augustine of Hippo</span><em>Early Church</em></li>
+                <li id="hit" class="hit">[4] Confessions <span>Augustine of Hippo</span><em>Early Church</em></li>
+                <li>[5] On Patience <span>Augustine of Hippo</span><em>Early Church</em></li>
+                <li>[6] Letters <span>Augustine of Hippo</span><em>Early Church</em></li>
+              </ol>
+            </div>
           </div>
+          <div class="input" aria-hidden="true"><span id="typing">Ask a question</span><button tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
         </div>
+        <article class="passage"><div class="in">
+          <small>Confessions, Book 1, Chapter 1 · Augustine of Hippo</small>
+          <h3>He Proclaims the Greatness of God</h3>
+          <p>Great are You, O Lord, and greatly to be praised; great is Your power, and of Your wisdom there is no end.</p>
+          <p>And man, being a part of Your creation, desires to praise You, man, who bears about with him his mortality, the witness of his sin, even the witness that You resist the proud, yet man, this part of Your creation, desires to praise You.</p>
+          <p><mark>You move us to delight in praising You; for You have made us for Yourself, and our hearts are restless until they rest in You.</mark></p>
+        </div></article>
+      </div>
+      <p class="note">From a real answer in Council on a Mac, written by Apple Intelligence on the device. Wording changes each time you ask.</p>
+    </div>
+  </section>
+
+  <div class="story-head wrap">
+    <h2>A library you can study in</h2>
+    <p>Everything works the way a good reading room does: quietly, and close at hand.</p>
+  </div>
+  <section class="story" id="story" aria-label="What you can do in Council">
+    <div class="pin">
+      <div class="caps">
+        <article class="cap on">
+          <h3>Read the great works</h3>
+          <p>Scripture and <span data-stat="sources">734</span> works from <span data-stat="traditions">21</span> traditions: the Church Fathers, the Reformers, the Puritans and many more.</p>
+        </article>
+        <article class="cap">
+          <h3>Five translations of the Bible</h3>
+          <p>The King James Version is built in. Add the World English, American Standard, Douay-Rheims and Brenton's Septuagint.</p>
+        </article>
+        <article class="cap">
+          <h3>Download what you need</h3>
+          <p>Add a whole tradition or a single work, then read all of it offline.</p>
+        </article>
+        <article class="cap">
+          <h3>Mark what matters</h3>
+          <p>Highlight a line, write a note beside it, and find every note again in one place.</p>
+        </article>
+        <article class="cap">
+          <h3>Make it yours</h3>
+          <p>Quiet light and dark, six accent colours, and calm palettes like Nord, Rosé Pine and Everforest.</p>
+        </article>
+      </div>
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="stage" aria-hidden="true">
+        <div class="phone"><div class="screen">
+          <img class="on" src="assets/img/screens/library-dark.webp" alt="">
+          <img data-cycle="reader-psalm23-kjv-dark reader-psalm23-web-dark reader-psalm23-asv-dark reader-psalm23-dra-dark reader-psalm23-brenton-dark" src="assets/img/screens/reader-psalm23-kjv-dark.webp" alt="" loading="lazy">
+          <img src="assets/img/screens/collections-downloading-dark.webp" alt="" loading="lazy">
+          <img src="assets/img/screens/note-editor-romans-dark.webp" alt="" loading="lazy">
+          <img data-cycle="home-quiet-dark home-nord-dark home-rose-pine-dark home-everforest-dark home-catppuccin-dark" src="assets/img/screens/home-quiet-dark.webp" alt="" loading="lazy">
+        </div></div>
       </div>
     </div>
   </section>
 
-  <section class="section capabilities" aria-label="What Council does">
+  <section class="end">
     <div class="wrap">
-      <article class="capability">
-        <h3>Read and annotate</h3>
-        <p>The KJV is included. Add works from <span data-stat="traditions">21</span> traditions, highlight passages and take notes.</p>
-      </article>
-      <article class="capability">
-        <h3>Search everything</h3>
-        <p>Find exact phrases or related ideas across every work you install. Reading and search work offline.</p>
-      </article>
-      <article class="capability">
-        <h3>Ask your library</h3>
-        <p>Get answers with citations to the passages behind them. Use a local model or connect your own API key.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="screens">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Inside Council</h2>
-      </div>
-    </div>
-
-    <div class="carousel" data-carousel>
-      <button class="carousel__arrow carousel__arrow--prev" type="button" data-carousel-prev aria-label="Previous screenshot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-      </button>
-      <div class="carousel__track" data-carousel-track tabindex="0" role="group" aria-label="App screenshots"></div>
-      <button class="carousel__arrow carousel__arrow--next" type="button" data-carousel-next aria-label="Next screenshot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-      </button>
-      <div class="carousel__dots" data-carousel-dots role="tablist" aria-label="Choose a screenshot"></div>
-    </div>
-  </section>
-
-  <section class="close">
-    <div class="wrap">
-      <div class="close__inner">
-        <h2>Start reading.</h2>
-        <div class="close__actions">
-          <a class="close__docs" href="docs.html">How it works</a>
-          <a class="btn btn--primary" href="download.html">Download Council</a>
-        </div>
-      </div>
+      <img class="on-light" src="assets/img/icon-light.webp" alt=""><img class="on-dark" src="assets/img/icon-dark.webp" alt="">
+      <h2>Start reading</h2>
+      <p>Free for every device you study on.</p>
+      <a class="btn btn-primary" href="download.html">Download Council</a>
+      <ul class="platforms"><li>iPhone &amp; iPad</li><li>Mac</li><li>Windows</li><li>Linux</li><li>Android</li></ul>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="footer__inner">
-    <div><strong>Council</strong><br>Built by <a href="https://spencersmith.site">Spencer Smith</a></div>
-    <nav aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="sources.html">Sources</a>
-      <a href="docs.html">Docs</a>
-      <a href="download.html">Download</a>
-      <a href="https://github.com/SpencerSmithSite/council">GitHub</a>
-    </nav>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap">
+  <div><strong style="color:var(--ink)">Council</strong><br>Built by <a href="https://spencersmith.site">Spencer Smith</a>. Open source under the GPL.</div>
+  <nav aria-label="Footer"><a href="sources.html">Sources</a><a href="docs.html">Docs</a><a href="download.html">Download</a><a href="https://github.com/SpencerSmithSite/council">GitHub</a></nav>
+</div></footer>
 
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/carousel.js" defer></script>
 <script src="assets/js/stats.js" defer></script>
+<script src="assets/js/home.js" defer></script>
 </body>
 </html>

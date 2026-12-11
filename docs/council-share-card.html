@@ -1,38 +1,22 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
+<!-- Source of public/council/assets/img/share.png. Open at a 1200 x 630 viewport and capture. -->
 <style>
-  * { box-sizing: border-box; }
-  html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
-  body { background: #f0f0ee; color: #1a1d24; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  main { position: relative; width: 1200px; height: 630px; padding: 56px 64px; }
-  .copy { position: relative; z-index: 2; width: 680px; height: 518px; }
-  .brand { display: flex; align-items: center; gap: 16px; font-family: "New York", ui-serif, "Iowan Old Style", Georgia, serif; font-size: 40px; }
-  .brand svg { width: 48px; height: 48px; }
-  .brand .cross { fill: #4f6f88; }
-  h1 { margin: 104px 0 24px; max-width: 650px; font-family: "New York", ui-serif, "Iowan Old Style", Georgia, serif; font-size: 58px; font-weight: 400; line-height: 1.04; letter-spacing: -0.025em; }
-  p { max-width: 590px; margin: 0; color: #5f6670; font-family: "New York", ui-serif, "Iowan Old Style", Georgia, serif; font-size: 25px; line-height: 1.4; }
-  .url { position: absolute; left: 0; bottom: 0; color: #4f6f88; font-size: 19px; font-weight: 600; letter-spacing: .02em; }
-  .phone { position: absolute; right: 66px; top: 22px; width: 270px; height: 587px; overflow: hidden; border: 1px solid rgba(26,29,36,.13); border-radius: 42px; background: #f0f0ee; box-shadow: 0 24px 60px -28px rgba(0,0,0,.28); }
-  .phone img { display: block; width: 100%; height: 100%; object-fit: cover; }
-</style>
-</head>
-<body>
-<main>
-  <div class="copy">
-    <div class="brand">
-      <svg viewBox="2 0 28 28" aria-hidden="true">
-        <path fill="currentColor" d="M15.1 11.6C12.3 10 8.4 9.5 4 9.9v15.2c4.4-.4 8.3.1 11.1 1.7zM16.9 11.6c2.8-1.6 6.7-2.1 11.1-1.7v15.2c-4.4-.4-8.3.1-11.1 1.7z"/>
-        <path class="cross" d="M16 0.9 17.35 1.9 16.6 2.7 16.6 3.3 17.3 3.3 18.1 2.55 19.1 3.9 18.1 5.25 17.3 4.5 16.6 4.5 16.6 8.6 17.35 9.4 16 10.4 14.65 9.4 15.4 8.6 15.4 4.5 14.7 4.5 13.9 5.25 12.9 3.9 13.9 2.55 14.7 3.3 15.4 3.3 15.4 2.7 14.65 1.9z"/>
-      </svg>
-      Council
-    </div>
-    <h1>Bible &amp; Christian theology research, on your device</h1>
-    <p>Read and search 734 public-domain Christian works offline, with notes, highlights and AI answers that cite the text.</p>
-    <div class="url">spencersmith.site/council</div>
-  </div>
-  <div class="phone"><img src="../public/council/assets/img/screens/home-light.webp" alt=""></div>
-</main>
-</body>
-</html>
+@font-face{font-family:IS;src:url(../public/council/assets/fonts/InstrumentSerif-Regular.woff2)}
+@font-face{font-family:LI;src:url(../public/council/assets/fonts/Literata-Regular.woff2)}
+@font-face{font-family:LI;font-style:italic;src:url(../public/council/assets/fonts/Literata-Italic.woff2)}
+body{margin:0;width:1200px;height:630px;background:#F7F6F3;color:#1A1D22;font-family:LI;position:relative;overflow:hidden}
+.glow{position:absolute;left:760px;top:40px;width:700px;height:700px;background:radial-gradient(closest-side,rgb(61 90 128/.18),transparent)}
+.copy{position:absolute;left:84px;top:110px;width:600px}
+img.icon{width:104px;height:104px;display:block;margin-left:-8px}
+h1{font:400 128px/1 IS;margin:18px 0 0;letter-spacing:-.01em}
+.tag{font-style:italic;font-size:30px;color:#646A73;margin-top:12px}
+.url{position:absolute;left:84px;bottom:64px;font:500 24px -apple-system,Inter,Roboto,sans-serif;color:#3D5A80}
+.phone{position:absolute;right:110px;top:56px;width:300px;height:652px;border-radius:46px;background:#0b0d10;padding:10px;box-shadow:0 30px 60px -30px rgb(10 20 35/.45)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:37px;display:block}
+.isl{position:absolute;top:22px;left:50%;width:84px;height:24px;margin-left:-42px;background:#000;border-radius:20px}
+</style></head><body><div class="glow"></div>
+<div class="copy"><img class="icon" src="../public/council/assets/img/icon-light.webp"><h1>Council</h1><div class="tag">Bible &amp; Christian Theology Research</div></div>
+<div class="url">spencersmith.site/council</div>
+<div class="phone"><img src="council-share-phone.webp"><div class="isl"></div></div>
+</body></html>

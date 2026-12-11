@@ -7,7 +7,7 @@ repository at **`public/council/`** and is served at
 
 ```
 public/council/
-  index.html      Home — what it is, screenshot carousel, features
+  index.html      Home — title page, works ribbon, Ask replay, pinned phone tour
   sources.html    Every work in the library, searchable, plus a request form
   docs.html       How the app works, Ollama setup, getting an API key
   download.html   OS detection, then every platform
@@ -193,21 +193,39 @@ list. The page deliberately does not read the GitHub releases API — that would
 put a network request in front of the one thing the page exists to do, and would
 surface the `corpus-vNN` releases, which are corpus data rather than the app.
 
+## The home page
+
+`index.html` is built in the app's Quiet design and has its own stylesheet,
+`assets/css/home.css`, and script, `assets/js/home.js`. It shares only `site.js`
+(theme toggle) and `stats.js` (live counts) with the other pages. Top to bottom:
+
+- **Title page.** The logo opens like a book on load (two halves turning on the
+  spine, so the gutter becomes the cross), then the name, tagline, buttons and a
+  Mac screenshot that follows the light/dark theme.
+- **Works ribbon.** Two rows of real titles from `sources.json` drifting in
+  opposite directions; hover pauses it. Each row holds its list twice so the loop
+  is seamless; the copy is `aria-hidden`.
+- **Ask replay.** A real answer from the Mac app (Apple Intelligence, on device)
+  replayed when it scrolls into view: the question types, the answer streams
+  with citations, then *Confessions* 1.1 opens with the line highlighted. The
+  finished answer is in the markup, so it reads without JavaScript.
+- **Pinned phone.** The section is several screens tall; inside it a sticky
+  block holds a caption and a phone. Scroll position picks the step (caption,
+  dots and screen change together). The translations and themes steps cycle
+  through their screens while shown.
+
+Fonts are self-hosted Latin subsets of the app's own Instrument Serif and
+Literata (`assets/fonts/`, OFL), made with
+`pyftsubset X.ttf --unicodes=... --layout-features='*' --flavor=woff2`.
+Motion is off under `prefers-reduced-motion`.
+
 ## Screenshots
 
-`public/council/assets/img/screens/*.webp` are real captures of the app running
-the real library, taken from the iOS app, resized to 600px wide (600 × 1305)
-and converted to WebP. The current set is six screens: home, library, reader,
-ask, theme and notes. Home has light and dark captures that follow the site's
-theme toggle.
-
-```bash
-cwebp -q 82 -resize 600 0 shot.jpeg -o public/council/assets/img/screens/name.webp
-```
-
-Slides — image, alt text and label together — are declared at the top of
-`assets/js/carousel.js`. Adding one is a single entry. When replacing a capture,
-give it a fresh filename; browsers can otherwise keep showing the cached image.
+`public/council/assets/img/screens/*.webp` are real captures from the promo
+shoot (iPhone 18 Pro Max Simulator, 1320 px wide; Mac at 2880 px), resized to
+720 px (iPhone) or 1600 px (Mac) and converted to WebP. The phone frame draws
+the Dynamic Island, since most stills lack it. When replacing a capture, give it
+a fresh filename; browsers can otherwise keep showing the cached image.
 
 ## Sharing
 
@@ -240,13 +258,15 @@ footer, it belongs outside that wrapper.
 
 The Council site has its own light/dark toggle, independent of the rest of the
 site. Every colour is a custom property declared for light and dark in
-`assets/css/site.css`. The palette comes from the app itself: ivory and charcoal
-grounds, dark or pale ink, and one slate-blue accent. Surfaces are flat, with
-hairline borders and no paper texture.
+`assets/css/site.css` (and `home.css`). The palette is the app's Quiet theme:
+page #f7f6f3, ink #1a1d22, slate accent #3d5a80; at night a blue-grey #101419
+with accent #a9c2e6. Surfaces are flat, with hairline borders.
 
-The logo is `assets/img/logo.svg` (ink book, slate cross). The nav draws the same
-paths inline so the ink follows the theme; `assets/img/favicon.svg` is the flat
-slate tile used for the browser tab.
+The logo is the app icon: an open book whose gutter opens into a cross.
+`assets/img/icon-light.webp` / `icon-dark.webp` are the app's own icon renders
+(the nav shows the one matching the theme), `assets/img/logo.svg` is the bare
+mark, and `assets/img/favicon.svg` is a small tile that switches with the
+system's dark mode.
 
 The theme is applied by a **blocking inline script in each page's `<head>`**, not
 by the deferred `site.js`. Anything deferred runs after first paint, and a
