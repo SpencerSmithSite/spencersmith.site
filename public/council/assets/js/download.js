@@ -36,7 +36,7 @@
       cta: "Join the TestFlight beta",
       url: "https://testflight.apple.com/join/JZ1k29YE",
       size: null,
-      version: "2026.12.9",
+      version: "2026.12.13",
       note: "Distributed through TestFlight while it is in beta.",
       icon:
         '<path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M12 7c1-.56 1.5-2 1.5-3.5"/>',
@@ -48,10 +48,10 @@
       // the earlier figure was turning away devices the build installs on.
       requires: "Android 7 or later",
       cta: "Download APK",
-      url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.9/Council-android.apk",
-      size: "155 MB",
-      version: "2026.12.9",
-      sha256: "77270485445c4eac4acd5327eb7a5ce558a4cbdc8e50be7a7104573310c88751",
+      url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.13/Council-android.apk",
+      size: "175 MB",
+      version: "2026.12.13",
+      sha256: "25dd06ae61e8a59a1096a380c51c823df1d00382dee8aab61ab05b3f27496146",
       // Only true of the 2026.8.2 pre-release, which was debug-signed: Android
       // refuses to install a build signed with a different key over it. Every
       // build from 2026.10.29 on carries the permanent release key.
@@ -68,10 +68,10 @@
       // deployment target is macOS 26. The binary is universal.
       requires: "macOS 26 or later",
       cta: "Download for Mac",
-      url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.9/Council-macos.dmg",
-      size: "61 MB",
-      version: "2026.12.9",
-      sha256: "fd319a494959c6e91b7159d4a975f6ceebcb4a2fa2f6c0b5e1d66e948df4130a",
+      url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.13/Council-macos.dmg",
+      size: "62 MB",
+      version: "2026.12.13",
+      sha256: "68f756c826916144b4a408acceab31b9d31d28e1645e256d63a7cdf87346faea",
       note: "Signed and notarised by Apple: it opens with a double-click.",
       // macOS 12 to 15 can't run the native app (Apple's numbering then jumps to
       // 26). 2026.10.29, the last Flutter build, still runs there and stays on
@@ -93,10 +93,10 @@
       name: "Windows",
       requires: "Windows 10 or later · x64",
       cta: "Download for Windows",
-      url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.9/Council-windows-setup.exe",
+      url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.13/Council-windows-setup.exe",
       size: "73 MB",
-      version: "2026.12.9",
-      sha256: "e4d9c34c6bfde90276f81fd591ed8a1eb71aedfa66fd6a60b29db2b23f586eed",
+      version: "2026.12.13",
+      sha256: "70501e6dd770ce6da29149da20360c5a105449444d81cc432def390a1fda3633",
       note:
         "The installer is unsigned, so SmartScreen will warn on first run. " +
         "Choose More info, then Run anyway.",
@@ -112,18 +112,18 @@
       // needlessly excluded 2.34 distributions — RHEL 9 among them.
       requires: "x64 · glibc 2.34 or later",
       cta: "Download AppImage",
-      url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.9/Council-linux-x86_64.AppImage",
+      url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.13/Council-linux-x86_64.AppImage",
       size: "66 MB",
-      version: "2026.12.9",
-      sha256: "81badc275e2ee413aa8c176f0d41fe1d8290ac662bdc5dceef2e682ff6e0e791",
+      version: "2026.12.13",
+      sha256: "397e08ecb474d613ec10e3986726fe7858fd77ebab82d08d984d4c0f18f8f5e3",
       note: "Make it executable with chmod +x, then run it.",
       // The AppImage leads because it runs on any distribution; Debian and
       // Ubuntu users are better served by the .deb. Its checksum is not an
       // update input — updates.json keeps it under `deb`, which the app skips.
       alt: {
-        label: "Debian / Ubuntu package (.deb, 58 MB)",
-        url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.9/Council-linux-amd64.deb",
-        sha256: "a0726843a002888f6ba2da3e7ce62191db4148368d6628e0a16d1513ed9a9f09",
+        label: "Debian / Ubuntu package (.deb, 57 MB)",
+        url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.13/Council-linux-amd64.deb",
+        sha256: "7b40e3125e69f41f4862dfe81799202a8951390c8ae72f67379c1b14dcbc5f5b",
       },
       icon:
         '<path d="M9 3.5c0-1 1.3-1.5 3-1.5s3 .5 3 1.5v4c0 2 3 4 3 8a6 6 0 0 1-12 0c0-4 3-6 3-8Z"/><circle cx="10.5" cy="6" r=".6" fill="currentColor"/><circle cx="13.5" cy="6" r=".6" fill="currentColor"/>',
