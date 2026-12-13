@@ -160,3 +160,8 @@
   font-size: 0.9375rem;
   padding-top: 1rem;
 }
+
+/* One column, no contents sidebar: the privacy policy. */
+.docs--single {
+  grid-template-columns: minmax(0, 46rem);
+}

@@ -388,12 +388,14 @@ curl http://localhost:11434/api/tags</code></pre>
           <strong>on your device</strong>. Searching sends nothing anywhere.</li>
         <li>Your highlights, notes, bookmarks and chat history stay on the device
           and are never uploaded.</li>
-        <li>The app makes network requests in exactly two situations:
-          <strong>downloading a collection</strong> you asked for, and
-          <strong>generating an answer</strong> if, and only if, you configured
-          a backend. With Ollama that request goes to the address you typed; with
-          an API key it goes to that provider.</li>
+        <li>The app goes online only to <strong>download</strong> what you
+          asked for (a collection, a model, a voice), to check for a newer
+          version outside the App Store, and to <strong>generate an
+          answer</strong> if you chose a backend off the device. With Ollama
+          that request goes to the address you typed; with an API key it goes
+          to that provider, and Council asks before the first one.</li>
       </ul>
+      <p>The whole of it is in the <a href="privacy.html">privacy policy</a>.</p>
     </section>
 
     <!-- ------------------------------------------------- troubleshoot -- -->
@@ -458,6 +460,7 @@ curl http://localhost:11434/api/tags</code></pre>
       <a href="sources.html">Sources</a>
       <a href="docs.html">Docs</a>
       <a href="download.html">Download</a>
+      <a href="privacy.html">Privacy</a>
       <a href="https://github.com/SpencerSmithSite/council">GitHub</a>
     </nav>
   </div>

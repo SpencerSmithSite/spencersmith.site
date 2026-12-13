@@ -11,6 +11,7 @@ public/council/
   sources.html    Every work in the library, searchable, plus a request form
   docs.html       How the app works, Ollama setup, getting an API key
   download.html   OS detection, then every platform
+  privacy.html    Privacy policy (the App Store listing's privacy URL)
   assets/         css, js, data, images — no build step, no dependencies
 ```
 
