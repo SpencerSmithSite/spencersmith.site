@@ -1,7 +1,6 @@
 /* Fill the hero's numbers from the generated totals file.
  *
- * The markup carries the current figures as its own content, so the page is
- * correct with JavaScript off and correct in the moment before this file loads.
+ * The markup remains readable before the totals load or with JavaScript off.
  * This exists so that regenerating the catalogue after a corpus rebuild updates
  * the headline numbers without anyone remembering to edit the HTML — the class
  * of staleness where the hero says 687 and the Sources page lists 700.
@@ -36,7 +35,6 @@
       });
     })
     .catch(function () {
-      /* Leave the hand-written figures in place. A hero that silently keeps
-       * working is better than one that blanks itself because a fetch failed. */
+      /* Keep the fallback copy if the totals are unavailable. */
     });
 })();
