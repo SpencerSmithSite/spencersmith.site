@@ -52,8 +52,8 @@
     "android": {
       "kind": "download",
       "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.21/Council-android.apk",
-      "bytes": 0,
-      "sha256": "PENDING: the signed APK"
+      "bytes": 186043331,
+      "sha256": "3319c3932d3cdc63baa7056acaf92acfdfa6c6c3e4ba02b733edf56d3fd34274"
     },
     "macos": {
       "kind": "download",
@@ -61,8 +61,8 @@
       "minimum_os": "26.0",
       "version": "2026.12.21",
       "build": 15,
-      "bytes": 0,
-      "sha256": "PENDING: the notarised DMG"
+      "bytes": 66762605,
+      "sha256": "a8fd5eed4ecc7fd6b667e28f758f3ddb7e1ce7c85693df788864cfcf4d3a8a3e"
     },
     "windows": {
       "kind": "download",

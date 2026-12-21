@@ -49,9 +49,9 @@
       requires: "Android 7 or later",
       cta: "Download APK",
       url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.21/Council-android.apk",
-      size: "PENDING",
+      size: "177 MB",
       version: "2026.12.21",
-      sha256: "PENDING: the signed APK",
+      sha256: "3319c3932d3cdc63baa7056acaf92acfdfa6c6c3e4ba02b733edf56d3fd34274",
       // Only true of the 2026.8.2 pre-release, which was debug-signed: Android
       // refuses to install a build signed with a different key over it. Every
       // build from 2026.10.29 on carries the permanent release key.
@@ -69,9 +69,9 @@
       requires: "macOS 26 or later",
       cta: "Download for Mac",
       url: "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.21/Council-macos.dmg",
-      size: "PENDING",
+      size: "63 MB",
       version: "2026.12.21",
-      sha256: "PENDING: the notarised DMG",
+      sha256: "a8fd5eed4ecc7fd6b667e28f758f3ddb7e1ce7c85693df788864cfcf4d3a8a3e",
       note: "Signed and notarised by Apple: it opens with a double-click.",
       // macOS 12 to 15 can't run the native app (Apple's numbering then jumps to
       // 26). 2026.10.29, the last Flutter build, still runs there and stays on
