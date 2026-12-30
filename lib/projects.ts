@@ -1,5 +1,10 @@
+import totals from "@/public/council/assets/data/totals.json"
+import type { Model } from "./blocks/models"
+
 export interface Project {
   id: string
+  model: Model
+  color: string
   title: string
   description: string
   image: string
@@ -23,19 +28,22 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "council",
+    model: "council",
+    color: "#9db7f5",
     title: "Council",
-    description:
-      "Bible & Christian Theology Research: an offline-first app for iPhone, iPad, Mac, Android, Windows and Linux. Ships with the complete KJV and downloads from a library of 687 works — the Church Fathers, the ecumenical councils, Calvin, Owen, Spurgeon — then answers questions with on-device AI grounded in the texts.",
+    description: `Bible & Christian Theology Research: an offline-first app for iPhone, iPad, Mac, Android, Windows and Linux. Ships with the complete KJV and downloads from a library of ${totals.sources} works — the Church Fathers, the ecumenical councils, Calvin, Owen, Spurgeon — then answers questions with on-device AI grounded in the texts.`,
     image: "/photos/Council.jpg",
     tags: ["Flutter", "Dart", "Offline-First", "Local AI"],
     links: {
       github: "https://github.com/SpencerSmithSite/council",
-      live: "/council",
+      live: "/council/",
     },
     featured: true,
   },
   {
     id: "sats-stack",
+    model: "sats",
+    color: "#5fe0c4",
     title: "Sats Stack",
     description:
       "A local-first, Bitcoin-native personal finance app. Track fiat spending and your sats stack side by side — xpub wallet sync, CSV import with auto-categorisation, budgets priced in opportunity cost, and a DCA simulator. No cloud, no accounts, no tracking.",
@@ -49,6 +57,8 @@ export const projects: Project[] = [
   },
   {
     id: "airtype",
+    model: "airtype",
+    color: "#d3b8ff",
     title: "AirType",
     description:
       "Type on any flat surface. An iOS app that uses ARKit and Vision hand tracking to project a ghost keyboard onto your desk, classify taps against it, and map them to keys — with a companion keyboard extension for typing into other apps.",
@@ -61,6 +71,8 @@ export const projects: Project[] = [
   },
   {
     id: "bitcoin-wallet-comparison",
+    model: "wallets",
+    color: "#ffd23f",
     title: "Bitcoin Wallet Comparison",
     description:
       "A side-by-side comparison tool for Bitcoin wallets. Filter by the features that matter to you — custody model, privacy, Lightning support, platform — and see how the options actually stack up.",
@@ -74,6 +86,8 @@ export const projects: Project[] = [
   },
   {
     id: "openclaw-bridge",
+    model: "bridge",
+    color: "#ffd23f",
     title: "OpenClaw Bridge",
     description:
       "A living dashboard where your AI agents are the crew of a pixel-art starship bridge. Agents map to characters, walk to the station matching whatever tool they're running, and speak their output in typewriter speech bubbles.",
@@ -87,6 +101,8 @@ export const projects: Project[] = [
   },
   {
     id: "schizo",
+    model: "schizo",
+    color: "#ffd23f",
     title: "Schizo",
     description:
       "A private, offline corkboard app. Pin notes, links, images, and videos to an infinite canvas and connect them with physically-simulated string. No cloud, no accounts — everything lives in a local SQLite file.",
@@ -99,6 +115,8 @@ export const projects: Project[] = [
   },
   {
     id: "maple-umbrel",
+    model: "maple",
+    color: "#ffd23f",
     title: "Maple for Umbrel",
     description:
       "An Umbrel community app store package for Maple AI, the private chat app that runs inference inside Trusted Execution Environments. Self-host it on your own node in a few clicks. (Maple itself is built by OpenSecret — this is the packaging.)",
@@ -110,20 +128,9 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    id: "spencersmith-site",
-    title: "SpencerSmith.site",
-    description:
-      "My personal portfolio site built with Next.js, Tailwind CSS, and TypeScript. Glassmorphism throughout, themed with Catppuccin Mocha.",
-    image: "/photos/Portfolio.jpg",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
-    links: {
-      github: "https://github.com/SpencerSmithSite/spencersmith.site",
-      live: "https://spencersmith.site",
-    },
-    featured: false,
-  },
-  {
     id: "idk-you-pick",
+    model: "idk",
+    color: "#ffd23f",
     title: "IDK, You Pick",
     description:
       "A restaurant decision-making app for when you (or your partner) can't decide. Random picks, head-to-head bracket tournaments, price-tier battles, GPS distance filtering, favorites, and history so you stop landing on the same place twice.",
@@ -132,6 +139,21 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/SpencerSmithSite/idk-you-pick",
       live: "https://idk-what-do-you-want-6dd19.web.app",
+    },
+    featured: false,
+  },
+  {
+    id: "spencersmith-site",
+    model: "logo",
+    color: "#ffd23f",
+    title: "SpencerSmith.site",
+    description:
+      "I built this site with Next.js, TypeScript and Three.js. The same blocks that form my logo rebuild into a model of each project as you scroll.",
+    image: "/photos/Portfolio.jpg",
+    tags: ["Next.js", "TypeScript", "Three.js"],
+    links: {
+      github: "https://github.com/SpencerSmithSite/spencersmith.site",
+      live: "https://spencersmith.site",
     },
     featured: false,
   },
