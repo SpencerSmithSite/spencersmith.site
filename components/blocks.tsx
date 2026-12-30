@@ -18,7 +18,8 @@ export default function Blocks({ initial = "top" }: { initial?: Palette }) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)")
     const narrow = matchMedia("(max-width:839px)")
     const skyCanvas = background.current!
-    const sky = createSky(skyCanvas, initial, reduced)
+    const dark = () => document.documentElement.dataset.theme === "dark"
+    const sky = createSky(skyCanvas, initial, dark(), reduced)
     let stage: Stage | undefined
     let disposed = false
     let current: HTMLElement | undefined
@@ -42,6 +43,7 @@ export default function Blocks({ initial = "top" }: { initial?: Palette }) {
         narrow.matches && !main.classList.contains("detail")
           ? -scene.getBoundingClientRect().top
           : 0,
+        dark(),
       )
       if (scene !== current) {
         current = scene
@@ -62,6 +64,14 @@ export default function Blocks({ initial = "top" }: { initial?: Palette }) {
       }
       stage.resize()
     }
+    const appearance = new MutationObserver(() => {
+      stage?.light(dark())
+      sync()
+    })
+    appearance.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    })
     const observer = new MutationObserver(sync)
     if (more)
       observer.observe(more, {
@@ -93,6 +103,7 @@ export default function Blocks({ initial = "top" }: { initial?: Palette }) {
           const { createStage } = await import("@/lib/blocks/stage")
           if (disposed) return
           stage = createStage(canvas, reduced)
+          stage.light(dark())
           main.classList.add("has-model")
           sync()
         } catch {
@@ -106,6 +117,7 @@ export default function Blocks({ initial = "top" }: { initial?: Palette }) {
       disposed = true
       cancelAnimationFrame(frame)
       stage?.dispose()
+      appearance.disconnect()
       observer.disconnect()
       layout.disconnect()
       bars.disconnect()

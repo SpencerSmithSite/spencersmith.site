@@ -37,7 +37,8 @@ export function createStage(
   const camera = new THREE.OrthographicCamera()
   camera.position.set(40, (40 / Math.SQRT2) * 1.15, 40)
   camera.lookAt(0, 0, 0)
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a28c, 2.1))
+  const hemisphere = new THREE.HemisphereLight(0xffffff, 0xb9a28c, 2.1)
+  scene.add(hemisphere)
   const sun = new THREE.DirectionalLight(0xffffff, 2.4)
   sun.position.set(-14, 40, 26)
   sun.castShadow = true
@@ -339,6 +340,12 @@ export function createStage(
   return {
     resize,
     build,
+    light(dark: boolean) {
+      floor.material.opacity = dark ? 0.42 : 0.2
+      hemisphere.intensity = dark ? 1.75 : 2.1
+      sun.intensity = dark ? 2.6 : 2.4
+      request()
+    },
     dispose() {
       events.abort()
       clearTimeout(rebuildTimer)

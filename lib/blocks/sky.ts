@@ -1,4 +1,4 @@
-import { dawn, type Palette } from "./dawn"
+import { night, dawn, type Palette } from "./dawn"
 
 const fragment = `precision highp float;uniform vec2 R,C;uniform float G,D,Z;uniform vec3 A,B,E;
 float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*43.7);}
@@ -9,11 +9,17 @@ float bloom(vec2 u,vec2 c,float r,float a,float k){vec2 p=(u-c)*vec2(R.x/R.y,1.)
 void main(){vec2 u=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R;vec3 c;
  float a=bloom(u,C+vec2(.1,-.12),.6,.7,0.),b=bloom(u,C+vec2(-.22,.32),.5,.4,4.);c=mix(A,B,smoothstep(.02,.95,a)*.95);c=mix(c,E,smoothstep(.02,.95,b)*.9);
  vec2 g=floor(gl_FragCoord.xy/max(1.,D*.75));float r=h(g+17.)+h(g*1.31+91.)-1.;c+=r*G*(.55+.45*(1.-dot(c,vec3(.33))));
+ // Limit bright grain peaks on the amber bloom to preserve text contrast.
+ if (G < .1 && A.r < .15) {
+   vec3 linear = pow((max(c,vec3(0.))+.055)/1.055,vec3(2.4));
+   float luminance = dot(linear,vec3(.2126,.7152,.0722));
+   if(luminance>.156) c=(c+.055)*pow(.156/luminance,1./2.4)-.055;
+ }
  gl_FragColor=vec4(c,1.);}`
 
-function values(key: Palette) {
+function values(key: Palette, dark: boolean) {
   return [
-    ...dawn[key].flatMap((hex) =>
+    ...(dark ? night : dawn)[key].flatMap((hex) =>
       [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255),
     ),
     Object.keys(dawn).indexOf(key) * 1.7,
@@ -21,13 +27,16 @@ function values(key: Palette) {
 }
 
 export function fallback(key: Palette) {
-  const [ground, first, second] = dawn[key]
+  const [ground, first, second] = dawn[key].map(
+    (color, i) => `light-dark(${color},${night[key][i]})`,
+  )
   return `radial-gradient(ellipse at 84% 40%, ${first}, transparent 53%), radial-gradient(ellipse at 52% 84%, ${second}, transparent 48%), ${ground}`
 }
 
 export function createSky(
   canvas: HTMLCanvasElement,
   initial: Palette,
+  dark: boolean,
   reduced: MediaQueryList,
 ) {
   const context = canvas.getContext("webgl", { antialias: false })
@@ -68,7 +77,8 @@ export function createSky(
   )
 
   let key = initial,
-    current = values(key),
+    current = values(key, dark),
+    duration = 850,
     from = current,
     target = current,
     start = 0
@@ -94,7 +104,9 @@ export function createSky(
       ratio = d
       gl.viewport(0, 0, width, height)
     }
-    const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (ms - start) / 850))
+    const t = reduced.matches
+      ? 1
+      : Math.min(1, Math.max(0, (ms - start) / duration))
     const ease = 1 - (1 - t) ** 3
     current = target.map((v, i) => from[i] + (v - from[i]) * ease)
     // Keep the same grain coordinates while the color fields move between sections.
@@ -108,7 +120,7 @@ export function createSky(
       : 0.52
     gl.uniform2f(u.R, width, height)
     gl.uniform2f(u.C, narrow ? 0.55 : 0.74, y)
-    gl.uniform1f(u.G, 0.1)
+    gl.uniform1f(u.G, dark ? 0.05 : 0.1)
     gl.uniform1f(u.D, d)
     gl.uniform1f(u.Z, current[9])
     gl.uniform3fv(u.A, current.slice(0, 3))
@@ -132,14 +144,16 @@ export function createSky(
   size.observe(canvas)
   document.addEventListener("visibilitychange", visibility)
   return {
-    sync(next: Palette, offset: number) {
-      if (key === next && shift === offset) return
+    sync(next: Palette, offset: number, nextDark: boolean) {
+      if (key === next && shift === offset && dark === nextDark) return
       shift = offset
-      if (next !== key) {
+      if (next !== key || dark !== nextDark) {
+        duration = dark !== nextDark ? 250 : 850
+        dark = nextDark
         key = next
         startShift = renderedShift
         from = current
-        target = values(key)
+        target = values(key, dark)
         start = performance.now()
       }
       request()

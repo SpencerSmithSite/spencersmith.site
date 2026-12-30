@@ -1,3 +1,5 @@
+import { ThemeSync } from "@/components/theme"
+import { bootstrap, darkQuery, grounds } from "@/lib/theme"
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import type React from "react"
@@ -48,7 +50,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#fbf7f2",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: grounds.light },
+    { media: darkQuery, color: grounds.dark },
+  ],
   viewportFit: "cover",
 }
 
@@ -58,8 +63,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
+      </head>
       <body className={archivo.className}>
+        <ThemeSync />
         {children}
         <Analytics />
         <SpeedInsights />

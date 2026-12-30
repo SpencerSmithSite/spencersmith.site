@@ -6,9 +6,11 @@
 
 ## Design
 
+Light and dark modes follow your device until you choose a different mode. Switch back to your device’s current mode to follow it again.
+
 The Dawn palette pairs two soft pools of color with a pale ground and still film grain. The background shader only redraws during transitions, scrolling on narrow screens and resizing. CSS radial gradients provide the fallback.
 
-One set of blocks forms my logo, then rebuilds into a different object as you scroll. The project pages use the same models and colors above a white reading area. Archivo's width axis gives the headings their shape. The layout switches to one column below 840px and moves navigation to the bottom below 600px.
+One set of blocks forms my logo, then rebuilds into a different object as you scroll. The project pages use the same models and colors above a solid reading area. Archivo's width axis gives the headings their shape. The layout switches to one column below 840px and moves navigation to the bottom below 600px.
 
 Next.js 15 and React 19 render the text first. A separate Three.js chunk draws the blocks in a single instanced mesh. Reduced motion swaps models with a fade. Without WebGL, the page keeps its project colors and text.
 

@@ -1,3 +1,5 @@
+import { ThemeButton } from "@/components/theme"
+import Link from "next/link"
 import type { Palette } from "@/lib/blocks/dawn"
 import Blocks from "@/components/blocks"
 import ContactForm from "@/components/contact-form"
@@ -15,6 +17,7 @@ function Navigation({ mobile = false }) {
       <a href="#photos">{mobile ? "Photos" : "Photography"}</a>
       <a href="#writing">Writing</a>
       <a href="#contact">Contact</a>
+      <ThemeButton />
     </nav>
   )
 }
@@ -48,13 +51,14 @@ function Scene({
 function Summary({ project }: { project: Project }) {
   const { id, title, description, tags, links, featured } = project
   const href = detailHrefForProject(id)
+  const Destination = id === "council" ? "a" : Link
   return (
     <>
       <p>{description}</p>
       {featured && <p className="small">{tags.join(", ")}</p>}
       <div className="row">
         {href && (
-          <a
+          <Destination
             className="btn main"
             href={href}
             aria-label={
@@ -62,7 +66,7 @@ function Summary({ project }: { project: Project }) {
             }
           >
             {id === "council" ? "Visit Council" : "See details"}
-          </a>
+          </Destination>
         )}
         {links.live && id !== "council" && (
           <a

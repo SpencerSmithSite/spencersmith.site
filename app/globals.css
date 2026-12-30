@@ -162,16 +162,23 @@ h3,
 }
 @tailwind utilities;
 :root {
-  --ink: #0b2a30;
-  --focus: var(--ink);
+  color-scheme: light dark;
+  background: var(--ground);
+  --ink: light-dark(#0b2a30, #eaf4f1);
+  --surface: light-dark(#fff, #0b171c);
+  --ground: light-dark(#fbf7f2, #0b171c);
+  --tab-line: light-dark(#0b2a3026, #eaf4f12e);
+  --on-accent: light-dark(#fff, #06252a);
+  --photo-ring: light-dark(#fff, #ffd29a);
+  --focus: light-dark(#0b2a30, #ffd29a);
   --hero: clamp(min(2.5rem, 13vw), 8.4vw, 7.5rem);
-  --accent: #0a6b72;
+  --accent: light-dark(#0a6b72, #7fe3da);
 }
 [hidden] {
   display: none !important;
 }
 body {
-  background: #fbf7f2;
+  background: var(--ground);
   color: var(--ink);
 }
 .wide {
@@ -228,7 +235,7 @@ html {
   cursor: grab;
 }
 header.over-copy {
-  background: white;
+  background: var(--surface);
 }
 body > header {
   container-type: inline-size;
@@ -280,7 +287,7 @@ body > header {
 .main,
 .pick button[aria-expanded="true"] {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
 }
 .quiet {
   border: 2px solid currentColor;
@@ -330,8 +337,8 @@ figure button {
 }
 .reel button:focus-visible {
   outline-offset: -6px;
-  outline-color: white;
-  background: var(--ink);
+  outline-color: var(--photo-ring);
+  background: light-dark(#0b2a30, #0b171c);
   padding: var(--s4);
 }
 .filter {
@@ -357,7 +364,7 @@ select {
 }
 .form input,
 .form textarea {
-  background: white;
+  background: var(--surface);
   border: 2px solid var(--ink);
   border-radius: 0;
   color: var(--ink);
@@ -374,6 +381,7 @@ select {
   font-weight: 600;
 }
 dialog {
+  background: var(--surface);
   margin: auto;
   padding: var(--s16);
   width: min(72rem, 95vw);
@@ -407,7 +415,7 @@ html:has(dialog[open]) {
   height: 100%;
 }
 .detail {
-  background: white;
+  background: var(--surface);
 }
 
 .detail header,
@@ -501,7 +509,7 @@ dd {
   }
   .detail .content {
     position: relative;
-    background: white;
+    background: var(--surface);
   }
 }
 @media (min-width: 600px) and (max-width: 839px) {
@@ -518,8 +526,8 @@ dd {
     position: fixed;
     inset: auto 0 0;
     z-index: 4;
-    background: white;
-    border-top: 1px solid #0b2a3026;
+    background: var(--surface);
+    border-top: 1px solid var(--tab-line);
     padding: var(--s4) var(--s8) max(var(--s4), env(safe-area-inset-bottom));
     justify-content: space-around;
 
@@ -576,5 +584,55 @@ dd {
   .detail h1.display {
     font-size: 2rem;
     line-height: 2.5rem;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+.theme-switch,
+.detail-actions {
+  display: flex;
+  align-items: center;
+}
+.detail-actions {
+  gap: var(--s16);
+}
+.theme-switch {
+  pointer-events: auto;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.theme-switch svg {
+  display: block;
+}
+.sun,
+[data-theme="dark"] .moon {
+  display: none;
+}
+[data-theme="dark"] .sun {
+  display: block;
+}
+@media (scripting: none) {
+  .theme-switch {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .tabs {
+    padding-inline: var(--s4);
+  }
+  .tabs a {
+    padding-inline: 0;
+  }
+}
+@media (min-width: 600px) and (max-width: 679px) {
+  header nav {
+    gap: var(--s12);
   }
 }

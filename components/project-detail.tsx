@@ -1,3 +1,4 @@
+import { ThemeButton } from "./theme"
 import Link from "next/link"
 import Image from "next/image"
 import Gallery from "./gallery"
@@ -11,9 +12,12 @@ export default function ProjectDetail({ slug }: { slug: string }) {
       <header>
         <div className="wrap">
           <Link href="/">All projects</Link>
-          <Link className="wide" href="/">
-            Spencer Smith
-          </Link>
+          <div className="detail-actions">
+            <Link className="wide" href="/">
+              Spencer Smith
+            </Link>
+            <ThemeButton />
+          </div>
         </div>
       </header>
       <article>
