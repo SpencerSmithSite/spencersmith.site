@@ -35,10 +35,10 @@
   ],
 
   "schema": 1,
-  "version": "2026.12.21",
-  "build": 15,
+  "version": "2026.12.29",
+  "build": 16,
 
-  "notes": "Go straight to a Bible verse, a daily reminder for your reading plan, Spurgeon's devotionals on Home, M'Cheyne's reading plan, searching that understands older English spellings, and downloading several collections at once. The Quaker and Seventh-day Adventist collections are withdrawn; notes you wrote in them are kept. On a Mac it needs macOS 26 or later; on an older Mac, keep the version you have.",
+  "notes": "Download your collections again after this update: corrected texts replace the ones you have. Your notes, highlights and bookmarks are kept. New: the Bible set in paragraphs and lines of poetry like a printed book, a page for each author, proof texts that open when tapped, About this verse, answers from the Bible you name, and many more works and Bibles. On a Mac it needs macOS 26 or later; on an older Mac, keep the version you have.",
   "url": "https://www.spencersmith.site/council/download.html",
 
   "platforms": {
@@ -46,39 +46,39 @@
       "kind": "store",
       "url": "https://testflight.apple.com/join/JZ1k29YE",
       "minimum_os": "26.0",
-      "version": "2026.12.21",
-      "build": 15
+      "version": "2026.12.29",
+      "build": 16
     },
     "android": {
       "kind": "download",
-      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.21/Council-android.apk",
-      "bytes": 186043331,
-      "sha256": "3319c3932d3cdc63baa7056acaf92acfdfa6c6c3e4ba02b733edf56d3fd34274"
+      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.29/Council-android.apk",
+      "bytes": 194050649,
+      "sha256": "cdc2748ec1370d4816a88351c663f35c941bff4bbbf0c24a7936f7624273d9a4"
     },
     "macos": {
       "kind": "download",
-      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.21/Council-macos.dmg",
+      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.29/Council-macos.dmg",
       "minimum_os": "26.0",
-      "version": "2026.12.21",
-      "build": 15,
-      "bytes": 66762605,
-      "sha256": "a8fd5eed4ecc7fd6b667e28f758f3ddb7e1ce7c85693df788864cfcf4d3a8a3e"
+      "version": "2026.12.29",
+      "build": 16,
+      "bytes": 76057212,
+      "sha256": "6a4398535d33c4240d3111b8c8e372e18f0f77785225e071a8e3cc7a84dc5182"
     },
     "windows": {
       "kind": "download",
-      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.21/Council-windows-setup.exe",
-      "bytes": 77181736,
-      "sha256": "f59e847b7f9fbf8591294967f8ebd3f9be5f82d2825365fb1f8fe47f3326c158"
+      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.29/Council-windows-setup.exe",
+      "bytes": 83404747,
+      "sha256": "dde0b36b813fc649a1a0be15e8c99aee22fd6162802270321728feff61e4394e"
     },
     "linux": {
       "kind": "download",
-      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.21/Council-linux-x86_64.AppImage",
-      "bytes": 69949944,
-      "sha256": "ed58d369b09e56beb0b25ac7c3f16f0e34e3063a69c71492a50bde512452f42b",
+      "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.29/Council-linux-x86_64.AppImage",
+      "bytes": 76319224,
+      "sha256": "4b4c53224b89a288ada2834ce66e64340ecd219c813d21cb7df8b8830220ff13",
       "deb": {
-        "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.21/Council-linux-amd64.deb",
-        "bytes": 61024030,
-        "sha256": "00967c59f35e70e235a24373c59d94237eeb244bb0767b02c9b6d99bdc8a4eee"
+        "url": "https://github.com/SpencerSmithSite/council/releases/download/v2026.12.29/Council-linux-amd64.deb",
+        "bytes": 67243204,
+        "sha256": "9e734e8fab6504700ca539ec416bfd953d2dc73b0a9a6359c68b049642818740"
       }
     }
   }
