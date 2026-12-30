@@ -20,9 +20,9 @@ export default function ProjectDetail({ slug }: { slug: string }) {
         <section
           className="scene"
           data-model={project.model}
-          style={{ backgroundColor: project.color }}
+          data-palette={project.palette}
         >
-          <Blocks />
+          <Blocks initial={project.palette} />
           <div className="model-slot" aria-hidden="true" />
           <div className="wrap">
             <div className="stack">

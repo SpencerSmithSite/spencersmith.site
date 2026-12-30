@@ -155,7 +155,7 @@ export function createStage(
       far: 400,
     })
     const x = narrow ? 0 : 0.23 + 0.05 * framing
-    const y = narrow ? 7 + 4 * framing : 8.64 + vh * 0.02
+    const y = narrow ? 7 + 2.4 * framing : 8.64 + vh * 0.02
     camera.setViewOffset(
       width,
       height,
@@ -231,10 +231,6 @@ export function createStage(
     clearTimeout(rebuildTimer)
     transition(true)
     rebuildTimer = window.setTimeout(() => transition(), 1500)
-  }
-  function turn() {
-    targetYaw += Math.PI / 4
-    request()
   }
   function update(t: number) {
     moving = false
@@ -319,7 +315,13 @@ export function createStage(
   canvas.addEventListener(
     "pointerup",
     (e) => {
-      if (e.isPrimary && drag && drag.distance < 6) knock()
+      if (
+        e.isPrimary &&
+        drag &&
+        drag.distance < 6 &&
+        Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6
+      )
+        knock()
       drag = undefined
     },
     options,
@@ -332,15 +334,6 @@ export function createStage(
     options,
   )
   reduced.addEventListener("change", () => build(model, hero), options)
-  const controls = [
-    document.getElementById("knock"),
-    document.getElementById("turn"),
-  ]
-  controls.forEach((button, i) => {
-    if (!button) return
-    button.hidden = false
-    button.addEventListener("click", i === 0 ? knock : turn, options)
-  })
   const layout = new ResizeObserver(resize)
   layout.observe(canvas)
   return {
@@ -348,9 +341,6 @@ export function createStage(
     build,
     dispose() {
       events.abort()
-      controls.forEach((button) => {
-        if (button) button.hidden = true
-      })
       clearTimeout(rebuildTimer)
       cancelAnimationFrame(frame)
       document.removeEventListener("visibilitychange", visibility)

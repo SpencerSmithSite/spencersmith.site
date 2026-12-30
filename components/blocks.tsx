@@ -3,15 +3,22 @@ import { useEffect, useRef } from "react"
 import type { Model } from "@/lib/blocks/models"
 import type { Stage } from "@/lib/blocks/stage"
 
-export default function Blocks() {
+import { createSky, fallback } from "@/lib/blocks/sky"
+import type { Palette } from "@/lib/blocks/dawn"
+
+export default function Blocks({ initial = "top" }: { initial?: Palette }) {
+  const background = useRef<HTMLCanvasElement>(null)
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const canvas = ref.current!
     const main = canvas.closest("main")!
     const scenes = Array.from(main.querySelectorAll<HTMLElement>(".scene"))
+    const header = document.querySelector<HTMLElement>("body > header")
     const more = main.querySelector("[data-selection]")
     const reduced = matchMedia("(prefers-reduced-motion: reduce)")
     const narrow = matchMedia("(max-width:839px)")
+    const skyCanvas = background.current!
+    const sky = createSky(skyCanvas, initial, reduced)
     let stage: Stage | undefined
     let disposed = false
     let current: HTMLElement | undefined
@@ -22,10 +29,23 @@ export default function Blocks() {
       )
       const next = (scene.querySelector<HTMLElement>("[data-selection]")
         ?.dataset.selection ?? scene.dataset.model) as Model
+      const palette = scene.dataset.palette as Palette
+      if (header && header.offsetHeight) {
+        const bounds = scene.querySelector(".wrap")!.getBoundingClientRect()
+        header.classList.toggle(
+          "over-copy",
+          bounds.top < header.offsetHeight && bounds.bottom > 0,
+        )
+      }
+      sky?.sync(
+        palette,
+        narrow.matches && !main.classList.contains("detail")
+          ? -scene.getBoundingClientRect().top
+          : 0,
+      )
       if (scene !== current) {
         current = scene
-        if (scene.dataset.color)
-          document.body.style.backgroundColor = scene.dataset.color
+        skyCanvas.parentElement!.style.background = fallback(palette)
       }
       if (!stage) return
       if (model !== next) {
@@ -93,8 +113,19 @@ export default function Blocks() {
       root.style.removeProperty("--tabs")
       window.removeEventListener("scroll", sync)
       window.removeEventListener("resize", sync)
-      document.body.style.backgroundColor = ""
+      sky?.dispose()
     }
-  }, [])
-  return <canvas ref={ref} className="blocks" aria-hidden="true" />
+  }, [initial])
+  return (
+    <>
+      <div
+        className="sky"
+        aria-hidden="true"
+        style={{ background: fallback(initial) }}
+      >
+        <canvas ref={background} />
+      </div>
+      <canvas ref={ref} className="blocks" aria-hidden="true" />
+    </>
+  )
 }

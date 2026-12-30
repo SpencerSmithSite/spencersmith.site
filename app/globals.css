@@ -162,18 +162,17 @@ h3,
 }
 @tailwind utilities;
 :root {
-  --ink: #062b30;
+  --ink: #0b2a30;
   --focus: var(--ink);
   --hero: clamp(min(2.5rem, 13vw), 8.4vw, 7.5rem);
-  --orange: #ff9429;
+  --accent: #0a6b72;
 }
 [hidden] {
   display: none !important;
 }
 body {
-  background: var(--orange);
+  background: #fbf7f2;
   color: var(--ink);
-  transition: background-color 0.7s;
 }
 .wide {
   font-variation-settings: "wdth" 125;
@@ -228,8 +227,10 @@ html {
   touch-action: pan-y pinch-zoom;
   cursor: grab;
 }
+header.over-copy {
+  background: white;
+}
 body > header {
-  background: inherit;
   container-type: inline-size;
 }
 @container (width < 36rem) {
@@ -278,7 +279,7 @@ body > header {
 }
 .main,
 .pick button[aria-expanded="true"] {
-  background: var(--ink);
+  background: var(--accent);
   color: white;
 }
 .quiet {
@@ -390,9 +391,25 @@ dialog img {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+.sky {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  pointer-events: none;
+}
+.sky canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.detail .sky {
+  position: absolute;
+  height: 100%;
+}
 .detail {
   background: white;
 }
+
 .detail header,
 .detail .blocks {
   position: absolute;
@@ -501,11 +518,11 @@ dd {
     position: fixed;
     inset: auto 0 0;
     z-index: 4;
-    background: var(--ink);
-    color: white;
+    background: white;
+    border-top: 1px solid #0b2a3026;
     padding: var(--s4) var(--s8) max(var(--s4), env(safe-area-inset-bottom));
     justify-content: space-around;
-    --focus: white;
+
     flex-wrap: wrap;
   }
   body:has(.tabs) {
@@ -522,9 +539,6 @@ dd {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  body {
-    transition-duration: 0.18s;
   }
 }
 .no-model .blocks,
@@ -543,11 +557,7 @@ dd {
 .no-model #top {
   align-content: center;
 }
-.no-model #top a {
-  background: var(--ink);
-  color: white;
-  border-color: var(--ink);
-}
+
 @media (min-width: 840px) {
   #top .wrap > .stack {
     max-width: 52%;

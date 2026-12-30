@@ -1,3 +1,4 @@
+import type { Palette } from "@/lib/blocks/dawn"
 import Blocks from "@/components/blocks"
 import ContactForm from "@/components/contact-form"
 import PhotoGallery from "@/components/photo-gallery"
@@ -20,16 +21,21 @@ function Navigation({ mobile = false }) {
 function Scene({
   id,
   model,
-  color,
+  palette,
   children,
 }: {
   id: string
   model: Model
-  color: string
+  palette: Palette
   children: ReactNode
 }) {
   return (
-    <section className="scene" id={id} data-model={model} data-color={color}>
+    <section
+      className="scene"
+      id={id}
+      data-model={model}
+      data-palette={palette}
+    >
       {id === "council" && <span className="absolute top-0" id="projects" />}
       {id === "photos" && <span className="absolute top-0" id="photography" />}
       <div className="model-slot" aria-hidden="true" />
@@ -99,7 +105,7 @@ export default function Home() {
           className="scene"
           id="top"
           data-model="logo"
-          data-color="#ff9429"
+          data-palette="top"
         >
           <div className="wrap stack">
             <h1 className="wide">
@@ -111,13 +117,7 @@ export default function Home() {
             <div className="stack">
               <p className="head">I build things.</p>
               <div className="row">
-                <button className="btn main" id="knock" hidden>
-                  Knock it down
-                </button>
-                <button className="btn quiet" id="turn" hidden>
-                  Turn it
-                </button>
-                <a className="btn quiet" href="#council">
+                <a className="btn main" href="#council">
                   See my work
                 </a>
               </div>
@@ -129,13 +129,13 @@ export default function Home() {
             key={project.id}
             id={project.model}
             model={project.model}
-            color={project.color}
+            palette={project.palette}
           >
             <h2 className="wide display">{project.title}</h2>
             <Summary project={project} />
           </Scene>
         ))}
-        <Scene id="more" model={more[0].model} color={more[0].color}>
+        <Scene id="more" model={more[0].model} palette={more[0].palette}>
           <h2 className="wide title">More builds</h2>
           <MoreBuilds
             items={more.map((project) => ({
@@ -145,7 +145,7 @@ export default function Home() {
             }))}
           />
         </Scene>
-        <Scene id="photos" model="camera" color="#7fd4e6">
+        <Scene id="photos" model="camera" palette="photos">
           <h2 className="wide title">Photography</h2>
           <PhotoGallery />
           <h2 className="wide title" id="writing">
@@ -153,7 +153,7 @@ export default function Home() {
           </h2>
           <p>Writings coming soon...maybe</p>
         </Scene>
-        <Scene id="contact" model="mail" color="#ff9429">
+        <Scene id="contact" model="mail" palette="contact">
           <h2 className="wide title">Get in touch</h2>
           <p>
             Have a project in mind or just want to say hello? Feel free to reach
