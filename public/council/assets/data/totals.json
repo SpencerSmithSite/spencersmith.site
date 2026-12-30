@@ -1,9 +1,9 @@
 {
-  "corpusVersion": 16,
-  "sources": 914,
-  "units": 142986,
-  "chars": 628426734,
-  "authors": 193,
+  "corpusVersion": 17,
+  "sources": 915,
+  "units": 142962,
+  "chars": 628277662,
+  "authors": 192,
   "traditions": 20,
-  "collections": 49
+  "collections": 51
 }
