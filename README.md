@@ -1,86 +1,30 @@
-<img width="1728" height="930" alt="image" src="https://github.com/user-attachments/assets/f013639e-e31c-46bb-bf93-5272c39cbc74" />
+![Spencer Smith and the block-built S logo](public/photos/Portfolio.jpg)
 
-# Spencer Smith's Portfolio Website
+# Spencer Smith's portfolio
 
-A modern, performant, and visually stunning portfolio website built with cutting-edge web technologies. Visit the live site at [spencersmith.site](https://spencersmith.site).
+[spencersmith.site](https://spencersmith.site) brings together my software projects, photography, writing and contact form.
 
-## 🚀 Tech Stack
+## Design
 
-### Frontend Framework
-- **Next.js 14** - React Server Components and App Router
-- **React 18** - Modern React features and hooks
-- **TypeScript** - Full type safety across the entire codebase
+Light and dark modes follow your device until you choose a different mode. Switch back to your device’s current mode to follow it again.
 
-### Styling & UI
-- **Tailwind CSS** - Utility-first CSS framework with custom configuration
-- **Shadcn/ui** - High-quality, customizable React components
-- **Lucide Icons** - Beautiful, consistent icon system
-- **Custom Animations** - Smooth transitions and micro-interactions using:
-  - CSS Keyframes
-  - Intersection Observer API
+The Dawn palette pairs two soft pools of color with a pale ground and still film grain. The background shader only redraws during transitions, scrolling on narrow screens and resizing. CSS radial gradients provide the fallback.
 
-### Performance Optimization
-- **Vercel Analytics** - Real-time performance monitoring
-- **Speed Insights** - Core Web Vitals tracking
-- **Image Optimization** - Next.js Image component with automatic optimization
-- **Font Optimization** - Custom font loading with next/font
+One set of blocks forms my logo, then rebuilds into a different object as you scroll. The project pages use the same models and colors above a solid reading area. Archivo's width axis gives the headings their shape. The layout switches to one column below 840px and moves navigation to the bottom below 600px.
 
-### Development Tools
-- **ESLint** - Static code analysis
-- **TypeScript** - Static type checking
+Next.js 15 and React 19 render the text first. A separate Three.js chunk draws the blocks in a single instanced mesh. Reduced motion swaps models with a fade. Without WebGL, the page keeps its project colors and text.
 
-### Design Features
-- Responsive design with mobile-first approach
-- Glassmorphism effects
-- Particle network background
-- Smooth scroll animations
-- Interactive project cards
-- Dynamic photo gallery
-- Contact form with validation
+## Development
 
-### Performance Features
-- Server-Side Rendering (SSR)
-- Automatic image optimization
-- Efficient asset loading
-- Optimized fonts with next/font
+Run `npm ci` and `npm run dev`. Before opening a pull request, run `npm run lint`, `npm run build` and `npm run check:council`.
 
-### Deployment & Infrastructure
-- **Vercel** - Edge network deployment
-- **Custom Domain** - SSL/TLS encryption
+- Edit project descriptions, colors and model assignments in [the project list](lib/projects.ts). Detail copy and metadata live in [project pages](lib/project-pages.ts).
+- Add a shape in [models.ts](lib/blocks/models.ts). Each function paints cubes at integer coordinates. The renderer discards hidden cubes.
+- [Global CSS](app/globals.css) defines spacing, type and layout. Tailwind scans the app and component folders.
+- The photo strip loads thumbnails from `public/photos/thumbs`. The viewer loads the larger JPEG on demand.
+- Council has a [separate static site](docs/council-site.md). The portfolio reads the library size from Council's totals during the build.
 
-## 🛠️ Project Structure
-
-```
-spencersmith.site/
-├── app/                    # Next.js App Router
-│   ├── layout.tsx         # Root layout with providers
-│   └── page.tsx           # Home page component
-├── components/            # Reusable React components
-│   ├── ui/               # Shadcn UI components
-│   └── ...               # Custom components
-├── lib/                   # Utility functions
-└── public/               # Static assets
-```
-
-## 🌟 Key Features
-
-- **Modern Design**: Implements current web design trends including glassmorphism, subtle animations, and micro-interactions
-- **Analytics Integration**: Real-time performance and user behavior tracking
-- **Type Safety**: Full TypeScript implementation for robust code quality
-- **Responsive Design**: Seamless experience across all device sizes
-- **Interactive Elements**: Dynamic components with smooth animations
-
-## 🔒 Security
-
-- **HTTPS**: Secure communication with SSL/TLS
-- **Dependencies**: Regular security audits with `npm audit`
-
-## 📱 Cross-Browser Support
-
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari (latest)
-- Mobile browsers
+Vercel hosts the site and provides Analytics and Speed Insights. Formspree handles contact messages.
 
 ## 📫 Contact
 

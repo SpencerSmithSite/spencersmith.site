@@ -1,24 +1,30 @@
+import { ThemeSync } from "@/components/theme"
+import { bootstrap, darkQuery, grounds } from "@/lib/theme"
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import type React from "react"
 import "./globals.css"
 import type { Metadata, Viewport } from "next"
-import { ThemeProvider } from "@/components/theme-provider"
+import { Archivo } from "next/font/google"
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap" })
 
 export const metadata: Metadata = {
   // Without this, the relative OG/Twitter image paths on the project pages
   // resolve against localhost at build time.
   metadataBase: new URL("https://spencersmith.site"),
   title: "Spencer Smith | I build things",
-  description: "Personal portfolio website showcasing my programming projects, photography, and writings.",
-  generator: 'v0.dev',
+  description:
+    "Personal portfolio website showcasing my programming projects, photography, and writings.",
   icons: {
     icon: [{ url: "/favicon.png", sizes: "32x32", type: "image/png" }],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   openGraph: {
     title: "Spencer Smith | I build things",
-    description: "Personal portfolio website showcasing my programming projects, photography, and writings.",
+    description:
+      "Personal portfolio website showcasing my programming projects, photography, and writings.",
     url: "https://spencersmith.site",
     siteName: "Spencer Smith",
     images: [
@@ -36,14 +42,19 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Spencer Smith | I build things",
-    description: "Personal portfolio website showcasing my programming projects, photography, and writings.",
+    description:
+      "Personal portfolio website showcasing my programming projects, photography, and writings.",
     images: ["/og.jpg"],
-    creator: "@spencersmith",
+    creator: "@spencersmthsite",
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1e1e2e", // Catppuccin Mocha Base
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: grounds.light },
+    { media: darkQuery, color: grounds.dark },
+  ],
+  viewportFit: "cover",
 }
 
 export default function RootLayout({
@@ -52,11 +63,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="bg-background">
-      <body className="font-sans antialiased">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          {children}
-        </ThemeProvider>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
+      </head>
+      <body className={archivo.className}>
+        <ThemeSync />
+        {children}
         <Analytics />
         <SpeedInsights />
       </body>
