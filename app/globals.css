@@ -400,10 +400,13 @@ dialog img {
 html:has(dialog[open]) {
   overflow: hidden;
 }
-.sky {
+.sky,
+.scene {
   --sky-ground: var(--light-ground);
   --sky-first: var(--light-first);
   --sky-second: var(--light-second);
+}
+.sky {
   background:
     radial-gradient(ellipse at 84% 40%, var(--sky-first), transparent 53%),
     radial-gradient(ellipse at 52% 84%, var(--sky-second), transparent 48%),
@@ -413,13 +416,13 @@ html:has(dialog[open]) {
   height: 100lvh;
   pointer-events: none;
 }
-:root[data-theme="dark"] .sky {
+:root[data-theme="dark"] :is(.sky, .scene) {
   --sky-ground: var(--dark-ground);
   --sky-first: var(--dark-first);
   --sky-second: var(--dark-second);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .sky {
+  :root:not([data-theme]) :is(.sky, .scene) {
     --sky-ground: var(--dark-ground);
     --sky-first: var(--dark-first);
     --sky-second: var(--dark-second);
@@ -676,5 +679,42 @@ dd {
 @media (min-width: 600px) and (max-width: 679px) {
   header nav {
     gap: var(--s12);
+  }
+}
+
+/* Narrow screens: the background and the blocks are part of the page, so the browser scrolls
+   them with the text. Nothing is pinned to the top, so Safari shows the page behind the clock. */
+@media (max-width: 839px) {
+  main {
+    position: relative;
+  }
+  .sky,
+  .detail .sky {
+    position: absolute;
+    height: 100%;
+    background: none;
+    overflow: hidden;
+  }
+  .sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--grain, none) 0 0 / 192px;
+  }
+  .blocks,
+  .detail .blocks {
+    position: absolute;
+    inset: 0 0 auto;
+    height: min(170lvh, 100%);
+  }
+  /* Leave enough of the camera in view when jumping to Writing. */
+  #writing {
+    scroll-margin-top: max(0px, calc(100svh - var(--tabs, 0px) - 9rem - var(--header, 0px)));
+  }
+  main:not(.has-sky) .scene {
+    background:
+      radial-gradient(ellipse at 84% 30%, var(--sky-first), transparent 53%),
+      radial-gradient(ellipse at 40% 70%, var(--sky-second), transparent 48%),
+      var(--sky-ground);
   }
 }

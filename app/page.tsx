@@ -1,3 +1,4 @@
+import { fallback } from "@/lib/blocks/sky"
 import { ThemeButton } from "@/components/theme"
 import Link from "next/link"
 import type { Palette } from "@/lib/blocks/dawn"
@@ -38,6 +39,7 @@ function Scene({
       id={id}
       data-model={model}
       data-palette={palette}
+      style={fallback(palette) as React.CSSProperties}
     >
       {id === "council" && <span className="absolute top-0" id="projects" />}
       {id === "photos" && <span className="absolute top-0" id="photography" />}
@@ -110,6 +112,7 @@ export default function Home() {
           id="top"
           data-model="logo"
           data-palette="top"
+          style={fallback("top") as React.CSSProperties}
         >
           <div className="wrap stack">
             <h1 className="wide">
