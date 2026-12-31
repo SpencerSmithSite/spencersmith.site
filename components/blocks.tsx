@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useRef } from "react"
 import type { Model } from "@/lib/blocks/models"
-import type { Stage } from "@/lib/blocks/stage"
+import type { Slot, Stage } from "@/lib/blocks/stage"
 
 import { createSky, fallback } from "@/lib/blocks/sky"
 import type { Palette } from "@/lib/blocks/dawn"
@@ -17,71 +17,112 @@ export default function Blocks({ initial = "top" }: { initial?: Palette }) {
     const more = main.querySelector("[data-selection]")
     const reduced = matchMedia("(prefers-reduced-motion: reduce)")
     const narrow = matchMedia("(max-width:839px)")
+    const root = document.documentElement
     const skyCanvas = background.current!
-    const dark = () => document.documentElement.dataset.theme === "dark"
+    const dark = () => root.dataset.theme === "dark"
     const sky = createSky(skyCanvas, initial, dark(), reduced)
+    const area = canvas.parentElement!
     let stage: Stage | undefined
     let disposed = false
-    let current: HTMLElement | undefined
-    let model: Model | undefined
-    function sync() {
-      const scene = scenes.reduce((active, s) =>
-        s.getBoundingClientRect().top < innerHeight / 2 ? s : active,
-      )
-      const next = (scene.querySelector<HTMLElement>("[data-selection]")
-        ?.dataset.selection ?? scene.dataset.model) as Model
-      const palette = scene.dataset.palette as Palette
-      if (header && header.offsetHeight) {
-        const bounds = scene.querySelector(".wrap")!.getBoundingClientRect()
+    let active = -1
+    let large = innerHeight
+    // Positions on the page. They change with the layout, so scrolling never has to measure.
+    let places: {
+      slot: Slot
+      palette: Palette
+      sceneTop: number
+      copyTop: number
+      copyBottom: number
+    }[] = []
+
+    function measure() {
+      const probe = document.createElement("div")
+      probe.style.cssText = "position:absolute;height:100lvh;visibility:hidden"
+      area.append(probe)
+      large = probe.offsetHeight || innerHeight
+      probe.remove()
+      const origin = area.getBoundingClientRect().top
+      places = scenes.map((scene) => {
+        const box = scene.getBoundingClientRect()
+        const slot = scene.querySelector(".model-slot")!.getBoundingClientRect()
+        const copy = scene.querySelector(".wrap")!.getBoundingClientRect()
+        return {
+          palette: scene.dataset.palette as Palette,
+          sceneTop: box.top - origin,
+          copyTop: copy.top - origin,
+          copyBottom: copy.bottom - origin,
+          slot: {
+            model: (scene.querySelector<HTMLElement>("[data-selection]")
+              ?.dataset.selection ?? scene.dataset.model) as Model,
+            hero: scene.id === "top",
+            top: slot.top - origin,
+            bottom: slot.bottom - origin,
+          },
+        }
+      })
+    }
+    function choose(scroll: number) {
+      const line = (i: number) =>
+        narrow.matches
+          ? places[i].slot.top - innerHeight * (i > active ? 0.78 : 0.84)
+          : places[i].sceneTop - innerHeight * (i > active ? 0.5 : 0.54)
+      let next = 0
+      for (let i = 1; i < places.length; i++) if (line(i) < scroll) next = i
+      return next
+    }
+    /** Runs on scroll. Reads only the scroll position. */
+    function update() {
+      const scroll = Math.max(0, scrollY)
+      const next = choose(scroll)
+      if (header && !narrow.matches)
         header.classList.toggle(
           "over-copy",
-          bounds.top < header.offsetHeight && bounds.bottom > 0,
+          places.some(
+            (p) =>
+              p.copyTop < scroll + header.offsetHeight && p.copyBottom > scroll,
+          ),
         )
-      }
-      sky?.sync(
-        palette,
-        narrow.matches && !main.classList.contains("detail")
-          ? -scene.getBoundingClientRect().top
-          : 0,
-        dark(),
-      )
-      if (scene !== current) {
-        current = scene
-        for (const [name, color] of Object.entries(fallback(palette))) {
+      if (next !== active) {
+        active = next
+        const { palette } = places[active]
+        sky?.show(palette, dark())
+        for (const [name, color] of Object.entries(fallback(palette)))
           skyCanvas.parentElement!.style.setProperty(name, color)
-        }
       }
-      if (!stage) return
-      if (model !== next) {
-        stage.build(next, scene.id === "top")
-        model = next
-      }
-      if (narrow.matches) {
-        const rect = scene.querySelector(".model-slot")!.getBoundingClientRect()
-        canvas.style.transform = `translateY(${rect.top}px)`
-        canvas.style.height = rect.height + "px"
-      } else {
-        canvas.style.transform = ""
-        canvas.style.height = ""
-      }
-      stage.resize()
+      stage?.look(scroll, innerHeight)
+      stage?.show(places[active].slot)
+    }
+    function layout() {
+      measure()
+      if (active >= places.length) active = -1
+      const now = Math.max(0, active)
+      sky?.layout(
+        narrow.matches,
+        places.map((p) => ({ palette: p.palette, top: p.sceneTop })),
+        large,
+      )
+      stage?.layout(narrow.matches, places[now].slot)
+      update()
+    }
+    function scrolled() {
+      update()
+      stage?.wake()
     }
     const appearance = new MutationObserver(() => {
       stage?.light(dark())
-      sync()
+      sky?.show(places[Math.max(0, active)].palette, dark())
     })
-    appearance.observe(document.documentElement, {
+    appearance.observe(root, {
       attributes: true,
       attributeFilter: ["data-theme"],
     })
-    const observer = new MutationObserver(sync)
+    const observer = new MutationObserver(layout)
     if (more)
       observer.observe(more, {
         attributes: true,
         attributeFilter: ["data-selection"],
       })
     // Measure wrapped navigation so keyboard focus and anchors stay clear of it.
-    const root = document.documentElement
     const bars = new ResizeObserver((entries) => {
       for (const { target } of entries) {
         root.style.setProperty(
@@ -93,11 +134,12 @@ export default function Blocks({ initial = "top" }: { initial?: Palette }) {
     document
       .querySelectorAll("header,.tabs")
       .forEach((bar) => bars.observe(bar))
-    const layout = new ResizeObserver(sync)
-    scenes.forEach((scene) => layout.observe(scene))
-    window.addEventListener("scroll", sync, { passive: true })
-    window.addEventListener("resize", sync)
-    sync()
+    const sizes = new ResizeObserver(layout)
+    scenes.forEach((scene) => sizes.observe(scene))
+    sizes.observe(canvas)
+    window.addEventListener("scroll", scrolled, { passive: true })
+    layout()
+    if (sky) main.classList.add("has-sky")
     const frame = requestAnimationFrame(() =>
       requestAnimationFrame(async () => {
         if (disposed) return
@@ -107,7 +149,7 @@ export default function Blocks({ initial = "top" }: { initial?: Palette }) {
           stage = createStage(canvas, reduced)
           stage.light(dark())
           main.classList.add("has-model")
-          sync()
+          layout()
         } catch {
           stage?.dispose()
           stage = undefined
@@ -121,12 +163,11 @@ export default function Blocks({ initial = "top" }: { initial?: Palette }) {
       stage?.dispose()
       appearance.disconnect()
       observer.disconnect()
-      layout.disconnect()
+      sizes.disconnect()
       bars.disconnect()
       root.style.removeProperty("--header")
       root.style.removeProperty("--tabs")
-      window.removeEventListener("scroll", sync)
-      window.removeEventListener("resize", sync)
+      window.removeEventListener("scroll", scrolled)
       sky?.dispose()
     }
   }, [initial])

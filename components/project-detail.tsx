@@ -1,3 +1,4 @@
+import { fallback } from "@/lib/blocks/sky"
 import { ThemeButton } from "./theme"
 import Link from "next/link"
 import Image from "next/image"
@@ -25,6 +26,7 @@ export default function ProjectDetail({ slug }: { slug: string }) {
           className="scene"
           data-model={project.model}
           data-palette={project.palette}
+          style={fallback(project.palette) as React.CSSProperties}
         >
           <Blocks initial={project.palette} />
           <div className="model-slot" aria-hidden="true" />

@@ -1,6 +1,14 @@
 import * as THREE from "three"
 import { models, K, type Model } from "./models"
 
+/** Where one scene shows its model. `top` and `bottom` are its slot's edges in page pixels. */
+export type Slot = {
+  model: Model
+  hero: boolean
+  top: number
+  bottom: number
+}
+
 const angles: Partial<Record<Model, number>> = {
   logo: 0.68,
   schizo: 0.4,
@@ -12,8 +20,9 @@ const angles: Partial<Record<Model, number>> = {
   airtype: 0.12,
 }
 const count = Math.max(...Object.values(models).map((m) => m.length))
-const ease = (k: number) =>
-  k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2
+const LIGHT = new THREE.Vector3(-14, 40, 26)
+const LIGHT_DIR = LIGHT.clone().normalize()
+
 export type Stage = ReturnType<typeof createStage>
 export function createStage(
   canvas: HTMLCanvasElement,
@@ -31,36 +40,39 @@ export function createStage(
   })
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
-  const scene = new THREE.Scene(),
-    group = new THREE.Group()
-  scene.add(group)
+  const scene = new THREE.Scene()
   const camera = new THREE.OrthographicCamera()
-  camera.position.set(40, (40 / Math.SQRT2) * 1.15, 40)
+  const home = new THREE.Vector3(40, (40 / Math.SQRT2) * 1.15, 40)
+  camera.position.copy(home)
   camera.lookAt(0, 0, 0)
+  camera.updateMatrixWorld()
+  // Moving along this vector moves a model straight up the screen and changes nothing else.
+  const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1)
   const hemisphere = new THREE.HemisphereLight(0xffffff, 0xb9a28c, 2.1)
   scene.add(hemisphere)
   const sun = new THREE.DirectionalLight(0xffffff, 2.4)
-  sun.position.set(-14, 40, 26)
   sun.castShadow = true
-  sun.shadow.mapSize.set(1024, 1024)
-  Object.assign(sun.shadow.camera, {
-    left: -34,
-    right: 34,
-    top: 40,
-    bottom: -34,
-    far: 110,
-  })
   sun.shadow.bias = -0.002
   sun.shadow.normalBias = 0.05
-  scene.add(sun)
-  const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(400, 400),
-    new THREE.ShadowMaterial({ opacity: 0.2 }),
-  )
-  floor.rotation.x = -Math.PI / 2
-  floor.receiveShadow = true
-  floor.position.y = -0.5
-  group.add(floor)
+  scene.add(sun, sun.target)
+  const shadowX = new THREE.Vector3(0, 1, 0).cross(LIGHT_DIR).normalize()
+  const shadowY = LIGHT_DIR.clone().cross(shadowX)
+  // One floor for the current model and one for the model the blocks are leaving.
+  const floorMaterial = new THREE.ShadowMaterial({
+    opacity: 0.2,
+    depthWrite: false,
+  })
+  const floors = [0, 1].map(() => {
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(400, 400),
+      floorMaterial,
+    )
+    floor.rotation.x = -Math.PI / 2
+    floor.receiveShadow = true
+    floor.renderOrder = -1
+    scene.add(floor)
+    return floor
+  })
   const mesh = new THREE.InstancedMesh(
     new THREE.BoxGeometry(0.95, 0.95, 0.95),
     new THREE.MeshStandardMaterial({ roughness: 0.55 }),
@@ -68,57 +80,51 @@ export function createStage(
   )
   mesh.castShadow = mesh.receiveShadow = true
   mesh.frustumCulled = false
-  group.add(mesh)
-  const cube = new THREE.Object3D()
-  const blocks = Array.from({ length: count }, () => {
-    const angle = Math.random() * 2 * Math.PI
-    const radius =
-      innerWidth < 840 ? 5 + Math.random() * 9 : 12 + Math.random() * 16
-    return {
-      position: new THREE.Vector3(
-        Math.cos(angle) * radius,
-        0,
-        Math.sin(angle) * radius,
-      ),
-      from: new THREE.Vector3(),
-      to: new THREE.Vector3(),
-      color: new THREE.Color([K.o, K.t, K.d][Math.floor(Math.random() * 3)]),
-      fromColor: new THREE.Color(),
-      toColor: new THREE.Color(),
-      size: 1,
-      fromSize: 1,
-      toSize: 1,
-      rotation: 0,
-      fromRotation: 0,
-      toRotation: 0,
-      start: 0,
-      duration: 1,
-      arc: 0,
-    }
-  })
-  let model: Model = "logo",
-    hero = false,
-    first = true
+  scene.add(mesh)
+
+  // Each block is a set of springs. They start from wherever the block is and keep its
+  // speed, so a new target can arrive at any moment without a jump.
+  // x, y, z, size, turn, screen offset (page px), scale, r, g, b
+  const N = 10
+  const [X, Y, Z, SIZE, TURN, OFFSET, SCALE, R] = [0, 1, 2, 3, 4, 5, 6, 7]
+  const value = new Float64Array(count * N)
+  const speed = new Float64Array(count * N)
+  const target = new Float64Array(count * N)
+  const queued = new Float64Array(count * N)
+  const wait = new Float64Array(count).fill(-1)
+  const STIFFNESS = 7.5
+
+  let slot: Slot | undefined
+  let narrow = false
   let width = 0,
     height = 0,
-    ratio = Math.min(devicePixelRatio, 2)
+    unit = 1,
+    top = 0
+  let ratio = Math.min(devicePixelRatio, 2)
   let frame = 0,
     visible = false,
-    moving = false,
+    settled = true,
+    fallen = false,
     rebuildTimer = 0
   let yaw = 0,
     targetYaw = 0,
-    angle = 0.42
-  let previousTime = 0,
+    angle = 0.42,
+    framing = 0
+  let clock = 0,
+    previous = 0,
     slowFrames = 0
+  let view = { scroll: 0, height: 1 }
+  const color = new THREE.Color()
+
   function request() {
-    if (!frame && visible && !document.hidden)
+    // A narrow canvas can be left behind by a jump down the page, so it must be free to catch up.
+    if (!frame && (visible || narrow) && !document.hidden)
       frame = requestAnimationFrame(draw)
   }
   function visibility() {
-    if (!visible || document.hidden) {
+    if ((!visible && !narrow) || document.hidden) {
       cancelAnimationFrame(frame)
-      frame = previousTime = 0
+      frame = previous = 0
     } else request()
   }
   const observer = new IntersectionObserver(([entry]) => {
@@ -128,35 +134,43 @@ export function createStage(
   observer.observe(canvas)
   document.addEventListener("visibilitychange", visibility)
 
-  function resize() {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight
-    if (!w || !h || (width === w && height === h)) return
-    width = w
-    height = h
-    renderer.setPixelRatio(ratio)
-    renderer.setSize(w, h, false)
-    place()
-    request()
+  /** Pixels per block and the model's origin for a slot. Wide layouts frame the model with the camera instead. */
+  function frameOf(s: Slot) {
+    if (!narrow) return { y: 0, scale: 1 }
+    const h = s.bottom - s.top
+    const px = h / Math.max(36 - Number(s.hero), (35 * h) / width)
+    return {
+      y: s.top + h / 2 + (7 + 2.4 * Number(s.hero)) * px,
+      scale: px / unit,
+    }
   }
-  function place() {
+
+  function aim() {
+    // The camera follows the canvas down the page, so blocks keep their place on the page.
+    camera.position
+      .copy(home)
+      .addScaledVector(up, narrow ? -(top + height / 2) / unit : 0)
+    camera.updateMatrixWorld()
+  }
+  function project() {
     if (!width || !height) return
-    const narrow = matchMedia("(max-width:839px)").matches
-    // Bound the projection by the available column on tall, narrow windows.
-    const vh = narrow
-      ? Math.max(36 - framing, (35 * height) / width)
-      : Math.max(44 + 6 * framing, ((78 - 6 * framing) * height) / width)
+    let vh = height / unit,
+      x = 0,
+      y = 0
+    if (!narrow) {
+      vh = Math.max(44 + 6 * framing, ((78 - 6 * framing) * height) / width)
+      x = 0.23 + 0.05 * framing
+      y = 8.64 + vh * 0.02
+    }
     const vw = (vh * width) / height
     Object.assign(camera, {
       left: -vw / 2,
       right: vw / 2,
       top: vh / 2,
       bottom: -vh / 2,
-      near: -200,
-      far: 400,
+      near: -400,
+      far: 600,
     })
-    const x = narrow ? 0 : 0.23 + 0.05 * framing
-    const y = narrow ? 7 + 2.4 * framing : 8.64 + vh * 0.02
     camera.setViewOffset(
       width,
       height,
@@ -166,126 +180,244 @@ export function createStage(
       height,
     )
     camera.updateProjectionMatrix()
+    aim()
   }
 
-  function transition(falling = false) {
-    const now = performance.now() / 1000
-    const target = models[model]
-    const maxHeight = Math.max(...target.map((q) => q[1])) || 1
-    blocks.forEach((b, i) => {
-      // Snapshot the rendered position including any mid-flight arc.
-      b.from.copy(b.position)
-      b.fromColor.copy(b.color)
-      b.fromSize = b.size
-      b.fromRotation = b.rotation
-      b.toRotation = 0
-      const q = target[i]
-      if (falling) {
-        const a = Math.random() * Math.PI * 2
-        const r = width < 840 ? 5 + Math.random() * 9 : 9 + Math.random() * 13
-        b.to.set(Math.cos(a) * r, 0, Math.sin(a) * r)
-        b.toRotation = Math.random() * 6
-        b.toColor.copy(b.color)
-        b.toSize = b.size
-        b.start = now + Math.random() * 0.12
-        b.duration = 0.7 + Math.random() * 0.3
-        b.arc = 4 + Math.random() * 9
-      } else {
-        if (q) {
-          b.to.set(q[0], q[1], q[2])
-          b.toColor.setHex(q[3])
-        } else {
-          b.to.set(b.position.x * 1.2, 0, b.position.z * 1.2)
-          b.toColor.copy(b.color)
-        }
-        b.toSize = q ? 1 : 0
-        b.start =
-          now + (b.to.y / maxHeight) * (first ? 1 : 0.5) + Math.random() * 0.25
-        b.duration = 0.55 + Math.random() * 0.25
-        b.arc = 3 + Math.random() * 5
-      }
+  /** Light the current model, and the one before it while blocks travel between them. */
+  function light(from?: Slot) {
+    if (!slot) return
+    const a = frameOf(slot)
+    let b = from ? frameOf(from) : a
+    if (Math.abs(a.y - b.y) > view.height * 2) b = a
+    const apart = Math.abs(a.y - b.y) / unit
+    const middle = -(a.y + b.y) / 2 / unit
+    const reach = (axis: THREE.Vector3) => (Math.abs(up.dot(axis)) * apart) / 2
+    const [sx, sy, sz] = [reach(shadowX), reach(shadowY), reach(LIGHT_DIR)]
+    sun.target.position.copy(up).multiplyScalar(narrow ? middle : 0)
+    sun.position
+      .copy(sun.target.position)
+      .add(LIGHT)
+      .addScaledVector(LIGHT_DIR, sz)
+    Object.assign(sun.shadow.camera, {
+      left: -34 - sx,
+      right: 34 + sx,
+      top: 40 + sy,
+      bottom: -34 - sy,
+      far: 110 + 2 * sz,
     })
-    moving = true
+    sun.shadow.camera.updateProjectionMatrix()
+    ;[a, b].forEach((f, i) => {
+      floors[i].position
+        .copy(up)
+        .multiplyScalar(narrow ? -f.y / unit : 0)
+        .add(new THREE.Vector3(0, -0.5 * f.scale, 0))
+      floors[i].visible = i === 0 || a !== b
+    })
+  }
+
+  function setQueued(i: number, at: number, ...v: number[]) {
+    v.forEach((n, k) => (queued[i * N + at + k] = n))
+  }
+  function send(i: number, delay: number) {
+    wait[i] = delay
+    settled = false
+  }
+  function snap() {
+    value.set(queued)
+    target.set(queued)
+    speed.fill(0)
+    wait.fill(-1)
+    settled = true
+  }
+
+  /** Send every block to its place in the current slot's model. */
+  function assemble(spread = 0.32) {
+    if (!slot) return
+    fallen = false
+    const shape = models[slot.model]
+    const f = frameOf(slot)
+    const tallest = Math.max(...shape.map((q) => q[1])) || 1
+    for (let i = 0; i < count; i++) {
+      // Spare blocks shrink into the model and grow back out of it later.
+      const q = shape[i % shape.length]
+      color.setHex(q[3])
+      setQueued(i, X, q[0], q[1], q[2], i < shape.length ? 1 : 0, 0)
+      setQueued(i, OFFSET, f.y, f.scale, color.r, color.g, color.b)
+      send(i, (q[1] / tallest) * spread + Math.random() * 0.16)
+    }
+    if (reduced.matches) snap()
     request()
+  }
+  function scatter() {
+    if (!slot) return
+    const f = frameOf(slot)
+    const near = narrow ? [5, 9] : [12, 16]
+    for (let i = 0; i < count; i++) {
+      const turn = Math.random() * 2 * Math.PI
+      const far = near[0] + Math.random() * near[1]
+      color.setHex([K.o, K.t, K.d][Math.floor(Math.random() * 3)])
+      setQueued(i, X, Math.cos(turn) * far, 0, Math.sin(turn) * far, 1, 0)
+      setQueued(i, OFFSET, f.y, f.scale, color.r, color.g, color.b)
+    }
+    snap()
   }
   function fade() {
     canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180 })
   }
-  function build(next: Model, isHero: boolean) {
-    clearTimeout(rebuildTimer)
-    model = next
-    hero = isHero
-    targetYaw = 0
-    if (reduced.matches) {
-      yaw = 0
-      angle = angles[model] ?? 0
-      fade()
-    }
-    transition()
-    first = false
-  }
   function knock() {
-    if (reduced.matches) {
+    if (!slot || reduced.matches) {
       fade()
       return
     }
     clearTimeout(rebuildTimer)
-    transition(true)
-    rebuildTimer = window.setTimeout(() => transition(), 1500)
+    if (!fallen) {
+      fallen = true
+      for (let i = 0; i < count; i++) {
+        const turn = Math.random() * Math.PI * 2
+        const far = narrow ? 5 + Math.random() * 9 : 9 + Math.random() * 13
+        for (let k = 0; k < N; k++)
+          queued[i * N + k] =
+            wait[i] < 0 ? target[i * N + k] : queued[i * N + k]
+        queued[i * N + X] = Math.cos(turn) * far
+        queued[i * N + Y] = 0
+        queued[i * N + Z] = Math.sin(turn) * far
+        queued[i * N + TURN] = Math.random() * 6
+        // A push upwards changes the block's speed, never its place.
+        speed[i * N + Y] += 60 + Math.random() * 110
+        send(i, Math.random() * 0.1)
+      }
+      request()
+    }
+    rebuildTimer = window.setTimeout(() => assemble(), 1400)
   }
-  function update(t: number) {
-    moving = false
-    blocks.forEach((b, i) => {
-      const k = reduced.matches
-        ? 1
-        : ease(THREE.MathUtils.clamp((t - b.start) / b.duration, 0, 1))
-      if (k < 1) moving = true
-      b.position.lerpVectors(b.from, b.to, k)
-      b.position.y += Math.sin(k * Math.PI) * b.arc
-      b.size = THREE.MathUtils.lerp(b.fromSize, b.toSize, k)
-      b.rotation = THREE.MathUtils.lerp(b.fromRotation, b.toRotation, k)
-      b.color.lerpColors(b.fromColor, b.toColor, k)
-      cube.position.copy(b.position)
-      cube.rotation.y = b.rotation
-      cube.scale.setScalar(Math.max(b.size, 0.0001))
-      cube.updateMatrix()
-      mesh.setMatrixAt(i, cube.matrix)
-      mesh.setColorAt(i, b.color)
-    })
+
+  function step(dt: number) {
+    let busy = false
+    const decay = Math.exp(-STIFFNESS * dt)
+    for (let i = 0; i < count; i++) {
+      if (wait[i] >= 0) {
+        busy = true
+        wait[i] -= dt
+        if (wait[i] < 0)
+          for (let k = i * N; k < i * N + N; k++) target[k] = queued[k]
+      }
+      for (let k = i * N; k < i * N + N; k++) {
+        const gap = value[k] - target[k]
+        const push = (speed[k] + STIFFNESS * gap) * dt
+        value[k] = target[k] + (gap + push) * decay
+        speed[k] = (speed[k] - STIFFNESS * push) * decay
+        const small = k % N === OFFSET ? 0.05 : 0.002
+        if (Math.abs(value[k] - target[k]) > small) busy = true
+      }
+    }
+    if (!busy) {
+      value.set(target)
+      speed.fill(0)
+      settled = true
+    }
+  }
+  const matrix = new THREE.Matrix4()
+  function pose() {
+    const turn =
+      angle + yaw + (reduced.matches ? 0 : Math.sin(clock * 0.5) * 0.09)
+    const c = Math.cos(turn),
+      s = Math.sin(turn)
+    for (let i = 0; i < count; i++) {
+      const k = i * N
+      const scale = value[k + SCALE]
+      const size = Math.max(value[k + SIZE] * scale, 0.0001)
+      const x = value[k + X] * scale,
+        z = value[k + Z] * scale
+      const lift = narrow ? -value[k + OFFSET] / unit : 0
+      const own = turn + value[k + TURN]
+      const oc = Math.cos(own) * size,
+        os = Math.sin(own) * size
+      matrix.set(
+        oc,
+        0,
+        os,
+        x * c + z * s + up.x * lift,
+        0,
+        size,
+        0,
+        value[k + Y] * scale + up.y * lift,
+        -os,
+        0,
+        oc,
+        z * c - x * s + up.z * lift,
+        0,
+        0,
+        0,
+        1,
+      )
+      mesh.setMatrixAt(i, matrix)
+      mesh.setColorAt(
+        i,
+        color.setRGB(value[k + R], value[k + R + 1], value[k + R + 2]),
+      )
+    }
     mesh.instanceMatrix.needsUpdate = true
     mesh.instanceColor!.needsUpdate = true
   }
-  let framing = 0
-  function draw(ms: number) {
-    frame = 0
-    const t = ms / 1000
-    if (moving) update(t)
-    yaw += (targetYaw - yaw) * (reduced.matches ? 1 : 0.1)
-    angle += ((angles[model] ?? 0) - angle) * (reduced.matches ? 1 : 0.08)
-    group.rotation.y =
-      angle + yaw + (reduced.matches ? 0 : Math.sin(t * 0.5) * 0.09)
-    if (framing !== Number(hero)) {
-      framing = THREE.MathUtils.lerp(
-        framing,
-        Number(hero),
-        reduced.matches ? 1 : 0.1,
-      )
-      if (Math.abs(framing - Number(hero)) < 0.001) framing = Number(hero)
-      place()
-    }
-    renderer.render(scene, camera)
-    if (!reduced.matches) {
-      if (previousTime && ms - previousTime > 20) slowFrames++
-      else slowFrames = Math.max(0, slowFrames - 1)
-      if (slowFrames >= 30 && ratio > 1) {
-        ratio = Math.max(1, ratio - 0.25)
-        renderer.setPixelRatio(ratio)
-        slowFrames = 0
+
+  /** Narrow screens: move the canvas a long way at once, and rarely. The browser scrolls it the rest of the time. */
+  function follow() {
+    const room = Math.max(0, height - view.height)
+    const limit = Math.max(0, canvas.parentElement!.clientHeight - height)
+    if (
+      view.scroll < top + 40 ||
+      view.scroll + view.height > top + height - 40
+    ) {
+      // Leave more canvas ahead of the scroll, with room for a reversal.
+      const margin = Math.min(80, room / 2)
+      const behind = view.scroll < top + 40 ? room - margin : margin
+      const next = Math.min(limit, Math.max(0, Math.round(view.scroll - behind)))
+      if (next !== top) {
+        top = next
+        canvas.style.transform = `translate3d(0,${top}px,0)`
+        aim()
       }
-      previousTime = ms
-      request()
     }
   }
+
+  function draw(ms: number) {
+    frame = 0
+    if (!slot || !width) return
+    const gap = previous ? (ms - previous) / 1000 : 1 / 60
+    previous = ms
+    // After a stall, carry on from the same place rather than skipping ahead.
+    const dt = Math.min(gap, 1 / 30)
+    clock += dt
+    if (narrow) follow()
+    if (!settled) step(dt)
+    const glide = (k: number) => (reduced.matches ? 1 : 1 - Math.exp(-k * dt))
+    yaw += (targetYaw - yaw) * glide(6)
+    angle += ((angles[slot.model] ?? 0) - angle) * glide(5)
+    const hero = Number(slot.hero)
+    if (!narrow && framing !== hero) {
+      framing += (hero - framing) * glide(6)
+      if (Math.abs(framing - hero) < 0.001) framing = hero
+      project()
+    }
+    if (gap > 0.024 && gap < 0.25) slowFrames++
+    else slowFrames = Math.max(0, slowFrames - 1)
+    if (slowFrames > 45 && ratio > 1.5 && settled) {
+      // Sharpness changes only at rest, and in the same frame as the next picture.
+      ratio = 1.5
+      renderer.setPixelRatio(ratio)
+      slowFrames = 0
+    }
+    pose()
+    renderer.render(scene, camera)
+    const away =
+      narrow &&
+      settled &&
+      (slot.bottom < view.scroll - 80 ||
+        slot.top > view.scroll + view.height + 80)
+    if (!reduced.matches && !away) request()
+    else previous = 0
+  }
+
   let drag:
     { x: number; y: number; start: number; distance: number } | undefined
   const events = new AbortController()
@@ -334,14 +466,85 @@ export function createStage(
     },
     options,
   )
-  reduced.addEventListener("change", () => build(model, hero), options)
-  const layout = new ResizeObserver(resize)
-  layout.observe(canvas)
+  reduced.addEventListener("change", () => assemble(), options)
+
   return {
-    resize,
-    build,
+    wake: request,
+    look(scroll: number, viewHeight: number) {
+      view = { scroll, height: viewHeight }
+    },
+    /** Call when the page's layout changes, never while scrolling. */
+    layout(isNarrow: boolean, slotNow: Slot) {
+      const w = canvas.clientWidth,
+        h = canvas.clientHeight
+      if (!w || !h) return
+      const reshaped = w !== width || isNarrow !== narrow
+      const resized = reshaped || h !== height
+      const same = slot && slot.model === slotNow.model
+      const before = slot && width ? frameOf(slot) : undefined
+      if (resized) {
+        width = w
+        height = h
+        narrow = isNarrow
+        unit = narrow ? w / 35 : 1
+        renderer.setPixelRatio(ratio)
+        renderer.setSize(w, h, false)
+        const size = narrow ? 2048 : 1024
+        if (sun.shadow.mapSize.x !== size) {
+          sun.shadow.mapSize.set(size, size)
+          sun.shadow.map?.dispose()
+          sun.shadow.map = null
+        }
+        if (!narrow) {
+          top = 0
+          canvas.style.transform = ""
+        } else if (reshaped) top = -1e6
+        project()
+      }
+      // A new model is a change of shape, which show() animates.
+      if (slot && (same || reshaped)) {
+        slot = slotNow
+        const now = frameOf(slot)
+        if (reshaped) {
+          assemble()
+          snap()
+        } else if (before) {
+          // The page moved the model, so its blocks move with it and keep going.
+          const grow = now.scale / before.scale
+          for (const list of [value, target, queued])
+            for (let k = 0; k < list.length; k += N) {
+              list[k + OFFSET] += now.y - before.y
+              list[k + SCALE] *= grow
+            }
+        }
+        light()
+      }
+      if (resized) {
+        // Resizing clears the canvas, so draw again before the browser paints.
+        cancelAnimationFrame(frame)
+        draw(performance.now())
+      } else request()
+    },
+    show(next: Slot) {
+      if (slot && slot.model === next.model && slot.top === next.top) return
+      clearTimeout(rebuildTimer)
+      const last = slot
+      slot = next
+      targetYaw = 0
+      if (!last) {
+        framing = Number(next.hero)
+        project()
+        scatter()
+        light()
+        assemble(0.9)
+        return
+      }
+      light(last)
+      if (reduced.matches) fade()
+      assemble()
+    },
     light(dark: boolean) {
-      floor.material.opacity = dark ? 0.42 : 0.2
+      floorMaterial.opacity = dark ? 0.42 : 0.2
       hemisphere.intensity = dark ? 1.75 : 2.1
       sun.intensity = dark ? 2.6 : 2.4
       request()
@@ -351,14 +554,13 @@ export function createStage(
       clearTimeout(rebuildTimer)
       cancelAnimationFrame(frame)
       document.removeEventListener("visibilitychange", visibility)
-      layout.disconnect()
       observer.disconnect()
       mesh.dispose()
       mesh.geometry.dispose()
       mesh.material.dispose()
       sun.shadow.dispose()
-      floor.geometry.dispose()
-      floor.material.dispose()
+      floors.forEach((floor) => floor.geometry.dispose())
+      floorMaterial.dispose()
       renderer.dispose()
     },
   }
