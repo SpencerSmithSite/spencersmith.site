@@ -164,15 +164,16 @@ h3,
 :root {
   color-scheme: light dark;
   background: var(--ground);
-  --ink: light-dark(#0b2a30, #eaf4f1);
-  --surface: light-dark(#fff, #0b171c);
-  --ground: light-dark(#fbf7f2, #0b171c);
-  --tab-line: light-dark(#0b2a3026, #eaf4f12e);
-  --on-accent: light-dark(#fff, #06252a);
-  --photo-ring: light-dark(#fff, #ffd29a);
-  --focus: light-dark(#0b2a30, #ffd29a);
+  --ink: #0b2a30;
+  --surface: #fff;
+  --ground: #fbf7f2;
+  --tab-line: #0b2a3026;
+  --on-accent: #fff;
+  --photo-focus-bg: #0b2a30;
+  --photo-ring: #fff;
+  --focus: #0b2a30;
   --hero: clamp(min(2.5rem, 13vw), 8.4vw, 7.5rem);
-  --accent: light-dark(#0a6b72, #7fe3da);
+  --accent: #0a6b72;
 }
 [hidden] {
   display: none !important;
@@ -338,7 +339,7 @@ figure button {
 .reel button:focus-visible {
   outline-offset: -6px;
   outline-color: var(--photo-ring);
-  background: light-dark(#0b2a30, #0b171c);
+  background: var(--photo-focus-bg);
   padding: var(--s4);
 }
 .filter {
@@ -400,10 +401,29 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 .sky {
+  --sky-ground: var(--light-ground);
+  --sky-first: var(--light-first);
+  --sky-second: var(--light-second);
+  background:
+    radial-gradient(ellipse at 84% 40%, var(--sky-first), transparent 53%),
+    radial-gradient(ellipse at 52% 84%, var(--sky-second), transparent 48%),
+    var(--sky-ground);
   position: fixed;
   inset: 0;
   height: 100lvh;
   pointer-events: none;
+}
+:root[data-theme="dark"] .sky {
+  --sky-ground: var(--dark-ground);
+  --sky-first: var(--dark-first);
+  --sky-second: var(--dark-second);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .sky {
+    --sky-ground: var(--dark-ground);
+    --sky-first: var(--dark-first);
+    --sky-second: var(--dark-second);
+  }
 }
 .sky canvas {
   width: 100%;
@@ -592,6 +612,28 @@ dd {
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --ink: #eaf4f1;
+  --surface: #0b171c;
+  --ground: #0b171c;
+  --tab-line: #eaf4f12e;
+  --on-accent: #06252a;
+  --photo-focus-bg: #0b171c;
+  --photo-ring: #ffd29a;
+  --focus: #ffd29a;
+  --accent: #7fe3da;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ink: #eaf4f1;
+    --surface: #0b171c;
+    --ground: #0b171c;
+    --tab-line: #eaf4f12e;
+    --on-accent: #06252a;
+    --photo-focus-bg: #0b171c;
+    --photo-ring: #ffd29a;
+    --focus: #ffd29a;
+    --accent: #7fe3da;
+  }
 }
 .theme-switch,
 .detail-actions {

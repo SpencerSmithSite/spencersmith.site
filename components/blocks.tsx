@@ -47,7 +47,9 @@ export default function Blocks({ initial = "top" }: { initial?: Palette }) {
       )
       if (scene !== current) {
         current = scene
-        skyCanvas.parentElement!.style.background = fallback(palette)
+        for (const [name, color] of Object.entries(fallback(palette))) {
+          skyCanvas.parentElement!.style.setProperty(name, color)
+        }
       }
       if (!stage) return
       if (model !== next) {
@@ -133,7 +135,7 @@ export default function Blocks({ initial = "top" }: { initial?: Palette }) {
       <div
         className="sky"
         aria-hidden="true"
-        style={{ background: fallback(initial) }}
+        style={fallback(initial) as React.CSSProperties}
       >
         <canvas ref={background} />
       </div>

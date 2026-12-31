@@ -26,11 +26,16 @@ function values(key: Palette, dark: boolean) {
   ]
 }
 
+// Supply both palettes during SSR so CSS can choose before the first draw.
 export function fallback(key: Palette) {
-  const [ground, first, second] = dawn[key].map(
-    (color, i) => `light-dark(${color},${night[key][i]})`,
-  )
-  return `radial-gradient(ellipse at 84% 40%, ${first}, transparent 53%), radial-gradient(ellipse at 52% 84%, ${second}, transparent 48%), ${ground}`
+  return {
+    "--light-ground": dawn[key][0],
+    "--light-first": dawn[key][1],
+    "--light-second": dawn[key][2],
+    "--dark-ground": night[key][0],
+    "--dark-first": night[key][1],
+    "--dark-second": night[key][2],
+  }
 }
 
 export function createSky(
